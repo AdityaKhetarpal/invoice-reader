@@ -1,10 +1,10 @@
 """Turn a picture into text lines with positions. Uses PP-OCR through RapidOCR, on CPU."""
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-import json
 
 
 @dataclass
@@ -47,7 +47,7 @@ class Page:
         Path(path).write_text(json.dumps(data, ensure_ascii=False))
 
     @classmethod
-    def load(cls, path: Path) -> "Page":
+    def load(cls, path: Path) -> Page:
         d = json.loads(Path(path).read_text())
         return cls([Word(*w) for w in d["words"]], d["width"], d["height"])
 

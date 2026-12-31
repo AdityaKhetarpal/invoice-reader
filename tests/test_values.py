@@ -34,3 +34,12 @@ def test_gstin():
     assert check_char(good[:14]) == "V" and is_valid(good)
     assert not is_valid("27AAPFU0939F1ZW")
     assert repair("27AAPFUO939F1ZV") == good
+
+
+@pytest.mark.parametrize("text,want", [("2.50SR", "2.50"), ("259.00 SR", "259.00"), ("18 000", "18000"), ("33:000", "33000"), ("1.90 T", "1.90")])
+def test_tax_codes_and_gaps(text, want):
+    assert [v for _, _, v, _ in find_amounts(text)] == [D(want)]
+
+
+def test_words_are_not_amounts():
+    assert find_amounts("16GB 9W 24MMx7Y") == []

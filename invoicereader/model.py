@@ -13,7 +13,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.multiclass import OneVsRestClassifier
 from sklearn.pipeline import make_pipeline
 
-from .candidates import (Cand, amount_candidates, date_candidates, gstins, id_candidates, line_feats, row_text)
+from .candidates import Cand, amount_candidates, date_candidates, gstins, id_candidates, line_feats
 from .ocr import Page
 
 ROLES = ["other", "item", "qty", "rate", "subtotal", "discount", "service", "tax", "rounding", "total", "cash", "change", "linedisc"]
@@ -153,7 +153,9 @@ class Reader:
             pt = self.models["total"].predict_proba(texts, X)[:, 1]
             out.fields["total"] = _best_group(cs, pt)
             if "roles" in self.models:
-                self._roles(out, page, cs, self.models["roles"].predict_proba(texts, X))
+                P = self.models["roles"].predict_proba(texts, X)
+                self._roles(out, page, cs, P)
+                self._settle(out, page, cs, pt, P)
         d = date_candidates(page)
         if d and "date" in self.models:
             out.fields["date"] = _best_group(d, self.models["date"].predict_proba(np.array([c.feats for c in d], float))[:, 1])
@@ -182,7 +184,7 @@ class Reader:
             ix = [i for i in range(len(cs)) if arg[i] == r]
             if ix:
                 out.fields[r] = _best_group([cs[i] for i in ix], col[r][ix])
-        seen = set()
+        seen: set = set()
         for i, c in enumerate(cs):
             if arg[i] == "tax":
                 kind = next((k for k in ("cgst", "sgst", "igst") if re.search(k[0] + r"\.?gst", c.label.split("¦")[0], re.I)), "tax")
@@ -193,16 +195,67 @@ class Reader:
                     if kind not in out.fields or out.fields[kind].score < f.score:
                         out.fields[kind] = f
         out.line_discounts = [abs(c.value) for i, c in enumerate(cs) if arg[i] == "linedisc"]
-        for i, c in enumerate(cs):
-            if arg[i] == "item":
-                row = [j for j, o in enumerate(cs) if o.row == c.row and j != i]
-                near = [j for j, o in enumerate(cs) if abs(o.row - c.row) <= 1 and j != i]
-                pick = {}
-                for r in ("qty", "rate"):
-                    pool = [j for j in row if arg[j] == r] or [j for j in near if arg[j] == r and not any(arg[k] == "item" and cs[k].row == cs[j].row for k in range(len(cs)))]
-                    pick[r] = cs[max(pool, key=lambda j: col[r][j])].value if pool else None
-                out.items.append(dict(name=_item_name(page, c), qty=pick["qty"], rate=pick["rate"], amount=c.value,
-                                      score=float(col["item"][i]), ocr=c.conf, box=c.box, row=c.row))
+        out.items = self._items(page, cs, arg, col, [i for i in range(len(cs)) if arg[i] == "item" and cs[i].value != 0])
+
+    @staticmethod
+    def _items(page, cs, arg, col, chosen) -> list[dict]:
+        items = []
+        for i in chosen:
+            c = cs[i]
+            row = [j for j, o in enumerate(cs) if o.row == c.row and j != i]
+            near = [j for j, o in enumerate(cs) if abs(o.row - c.row) <= 1 and j != i]
+            pick = {}
+            for r in ("qty", "rate"):
+                pool = [j for j in row if arg[j] == r] or [j for j in near if arg[j] == r and not any(cs[k].row == cs[j].row for k in chosen)]
+                pick[r] = cs[max(pool, key=lambda j: col[r][j])].value if pool else None
+            items.append(dict(name=_item_name(page, c), qty=pick["qty"], rate=pick["rate"], amount=c.value, score=float(col["item"][i]), ocr=c.conf, box=c.box, row=c.row))
+        return items
+
+    def _settle(self, out: Reading, page: Page, cs: list[Cand], pt: np.ndarray, P: np.ndarray):
+        """When the first reading's sums fail, try the model's next best guesses and keep them if the sums then work.
+
+        Only numbers printed on the page are tried, and the model must already think them plausible.
+        """
+        from .checks import FAIL, PASS, run_checks
+
+        names = list(self.models["roles"].classes_)
+        col = {r: P[:, names.index(r)] if r in names else np.zeros(len(cs)) for r in ROLES}
+        arg = [names[i] for i in P.argmax(1)]
+
+        def points():
+            st = [c.status for c in run_checks(out)[:4]]
+            s = 1.5 * st.count(PASS) - 1.5 * st.count(FAIL)
+            t, sub, rnd, cash, chg = (out.fields.get(k) for k in ("total", "subtotal", "rounding", "cash", "change"))
+            if t and rnd and rnd.value and sub and abs(sub.value) != 0:       # the amount to pay is after rounding
+                s += 1.0 * (abs(abs(t.value - sub.value) - abs(rnd.value)) < 0.001)
+            if t and cash and chg and cash.value != t.value:
+                s += 1.0 * (cash.value - abs(chg.value) == t.value)
+            return s
+        item_sets = [out.items]
+        used = {tuple(sorted(i["row"] for i in out.items))}
+        for cut in (0.7, 0.3, 0.15, 0.07):
+            ix = [i for i in range(len(cs)) if col["item"][i] >= cut and cs[i].value != 0 and (arg[i] == "item" or cut < 0.5)]
+            key = tuple(sorted(cs[i].row for i in ix))
+            if ix and key not in used:
+                used.add(key)
+                item_sets.append(self._items(page, cs, arg, col, ix))
+        totals = [out.fields["total"]]
+        if out.kind == "receipt":
+            left = list(range(len(cs)))
+            for _ in range(3):
+                left = [i for i in left if cs[i].value != totals[-1].value]
+                nxt = _best_group([cs[i] for i in left], pt[left]) if left else None
+                if nxt is None or nxt.score < 0.04:
+                    break
+                totals.append(nxt)
+        best = None
+        for t in totals:
+            for n, items in enumerate(item_sets):
+                out.fields["total"], out.items = t, items
+                s = points() + float(np.log(max(t.score, 1e-3))) - 0.4 * (n > 0)
+                if best is None or s > best[0] + 1e-9:
+                    best = (s, t, items)
+        _, out.fields["total"], out.items = best
 
     @staticmethod
     def _span(page, texts, p, longest, name) -> Field | None:

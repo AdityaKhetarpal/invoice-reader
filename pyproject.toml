@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invoice-reader"
+version = "1.0.0"
+description = "Reads receipts and invoices, checks that the sums add up and sends doubtful ones to a person"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=2",
+  "pillow>=10",
+  "rapidfuzz>=3",
+  "rapidocr==3.10.1",
+  "onnxruntime>=1.20",
+  "scikit-learn==1.10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "pyarrow"]
+
+[project.scripts]
+invoice-reader = "invoicereader.cli:main"
+
+[tool.setuptools]
+packages = ["invoicereader"]
+
+[tool.ruff]
+line-length = 240
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "E402", "B905"]

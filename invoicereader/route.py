@@ -48,7 +48,7 @@ class Router:
         self.names, self.target_wrong, self.cut = names, target_wrong, 1.01
         self.m = make_pipeline(StandardScaler(), LogisticRegression(alpha=5.0, max_iter=2000))
 
-    def fit(self, readings: list[Reading], right: list[bool], groups: list) -> "Router":
+    def fit(self, readings: list[Reading], right: list[bool], groups: list) -> Router:
         from sklearn.model_selection import GroupKFold, cross_val_predict
         ch = [run_checks(r) for r in readings]
         X, y = np.array([signals(r, c, self.names) for r, c in zip(readings, ch)]), np.array(right, int)

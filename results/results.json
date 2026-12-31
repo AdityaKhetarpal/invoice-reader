@@ -1,0 +1,374 @@
+{
+ "sroie": {
+  "pages": 158,
+  "reader": {
+   "company": {
+    "right": 147,
+    "of": 158,
+    "wrong": 11
+   },
+   "all fields": {
+    "right": 562,
+    "of": 632,
+    "wrong": 68,
+    "missed": 2
+   },
+   "address": {
+    "right": 152,
+    "of": 158,
+    "wrong": 6
+   },
+   "date": {
+    "right": 155,
+    "of": 158,
+    "wrong": 1,
+    "missed": 2
+   },
+   "total": {
+    "right": 108,
+    "of": 158,
+    "wrong": 50
+   },
+   "whole page": {
+    "right": 93,
+    "of": 158
+   }
+  },
+  "rules": {
+   "company": {
+    "right": 90,
+    "of": 158,
+    "wrong": 68
+   },
+   "all fields": {
+    "right": 447,
+    "of": 632,
+    "wrong": 180,
+    "missed": 5
+   },
+   "address": {
+    "right": 77,
+    "of": 158,
+    "wrong": 81
+   },
+   "date": {
+    "right": 155,
+    "of": 158,
+    "wrong": 1,
+    "missed": 2
+   },
+   "total": {
+    "right": 125,
+    "of": 158,
+    "wrong": 30,
+    "missed": 3
+   },
+   "whole page": {
+    "right": 17,
+    "of": 158
+   }
+  },
+  "vision": null,
+  "routing": {
+   "auto": 23,
+   "auto_wrong": 2,
+   "cut": 0.918,
+   "failed_sum": 48,
+   "wrong_pages": 65,
+   "planted": 0,
+   "planted_stopped": 0,
+   "sound": 158,
+   "sound_auto": 23
+  }
+ },
+ "cord": {
+  "pages": 100,
+  "reader": {
+   "total": {
+    "right": 84,
+    "of": 95,
+    "wrong": 11
+   },
+   "all fields": {
+    "right": 387,
+    "of": 444,
+    "wrong": 35,
+    "missed": 20,
+    "invented": 2
+   },
+   "subtotal": {
+    "right": 58,
+    "of": 66,
+    "wrong": 1,
+    "missed": 6,
+    "invented": 1
+   },
+   "tax": {
+    "right": 37,
+    "of": 41,
+    "wrong": 3,
+    "missed": 1
+   },
+   "discount": {
+    "right": 1,
+    "of": 2,
+    "missed": 1
+   },
+   "cash": {
+    "right": 74,
+    "of": 83,
+    "wrong": 2,
+    "missed": 7
+   },
+   "items": {
+    "right": 84,
+    "of": 100,
+    "wrong": 14,
+    "missed": 1,
+    "invented": 1
+   },
+   "change": {
+    "right": 40,
+    "of": 45,
+    "wrong": 3,
+    "missed": 2
+   },
+   "service": {
+    "right": 9,
+    "of": 12,
+    "wrong": 1,
+    "missed": 2
+   },
+   "whole page": {
+    "right": 69,
+    "of": 100
+   }
+  },
+  "rules": {
+   "total": {
+    "right": 71,
+    "of": 95,
+    "wrong": 5,
+    "missed": 19
+   },
+   "all fields": {
+    "right": 296,
+    "of": 449,
+    "wrong": 56,
+    "missed": 90,
+    "invented": 7
+   },
+   "subtotal": {
+    "right": 43,
+    "of": 67,
+    "wrong": 1,
+    "missed": 21,
+    "invented": 2
+   },
+   "tax": {
+    "right": 30,
+    "of": 41,
+    "wrong": 4,
+    "missed": 7
+   },
+   "discount": {
+    "right": 1,
+    "of": 6,
+    "missed": 1,
+    "invented": 4
+   },
+   "cash": {
+    "right": 49,
+    "of": 83,
+    "wrong": 6,
+    "missed": 28
+   },
+   "items": {
+    "right": 58,
+    "of": 100,
+    "wrong": 35,
+    "missed": 6,
+    "invented": 1
+   },
+   "change": {
+    "right": 35,
+    "of": 45,
+    "wrong": 3,
+    "missed": 7
+   },
+   "service": {
+    "right": 9,
+    "of": 12,
+    "wrong": 2,
+    "missed": 1
+   },
+   "whole page": {
+    "right": 25,
+    "of": 100
+   }
+  },
+  "vision": null,
+  "routing": {
+   "auto": 61,
+   "auto_wrong": 1,
+   "cut": 0.708,
+   "failed_sum": 25,
+   "wrong_pages": 31,
+   "planted": 0,
+   "planted_stopped": 0,
+   "sound": 100,
+   "sound_auto": 61
+  }
+ },
+ "gst": {
+  "pages": 50,
+  "reader": {
+   "company": {
+    "right": 50,
+    "of": 50
+   },
+   "all fields": {
+    "right": 556,
+    "of": 559,
+    "wrong": 2,
+    "missed": 1
+   },
+   "supplier_gstin": {
+    "right": 50,
+    "of": 50
+   },
+   "buyer": {
+    "right": 50,
+    "of": 50
+   },
+   "buyer_gstin": {
+    "right": 50,
+    "of": 50
+   },
+   "invoice_no": {
+    "right": 50,
+    "of": 50
+   },
+   "date": {
+    "right": 50,
+    "of": 50
+   },
+   "items": {
+    "right": 48,
+    "of": 50,
+    "wrong": 2
+   },
+   "subtotal": {
+    "right": 50,
+    "of": 50
+   },
+   "cgst": {
+    "right": 31,
+    "of": 31
+   },
+   "sgst": {
+    "right": 30,
+    "of": 31,
+    "missed": 1
+   },
+   "total": {
+    "right": 50,
+    "of": 50
+   },
+   "igst": {
+    "right": 19,
+    "of": 19
+   },
+   "rounding": {
+    "right": 28,
+    "of": 28
+   },
+   "whole page": {
+    "right": 47,
+    "of": 50
+   }
+  },
+  "rules": {
+   "company": {
+    "right": 42,
+    "of": 50,
+    "wrong": 8
+   },
+   "all fields": {
+    "right": 458,
+    "of": 559,
+    "wrong": 26,
+    "missed": 75
+   },
+   "supplier_gstin": {
+    "right": 50,
+    "of": 50
+   },
+   "buyer": {
+    "right": 0,
+    "of": 50,
+    "missed": 50
+   },
+   "buyer_gstin": {
+    "right": 50,
+    "of": 50
+   },
+   "invoice_no": {
+    "right": 50,
+    "of": 50
+   },
+   "date": {
+    "right": 50,
+    "of": 50
+   },
+   "items": {
+    "right": 33,
+    "of": 50,
+    "wrong": 17
+   },
+   "subtotal": {
+    "right": 30,
+    "of": 50,
+    "missed": 20
+   },
+   "cgst": {
+    "right": 31,
+    "of": 31
+   },
+   "sgst": {
+    "right": 30,
+    "of": 31,
+    "wrong": 1
+   },
+   "total": {
+    "right": 45,
+    "of": 50,
+    "missed": 5
+   },
+   "igst": {
+    "right": 19,
+    "of": 19
+   },
+   "rounding": {
+    "right": 28,
+    "of": 28
+   },
+   "whole page": {
+    "right": 0,
+    "of": 50
+   }
+  },
+  "vision": null,
+  "routing": {
+   "auto": 36,
+   "auto_wrong": 0,
+   "cut": 0.102,
+   "failed_sum": 14,
+   "wrong_pages": 3,
+   "planted": 10,
+   "planted_stopped": 10,
+   "sound": 40,
+   "sound_auto": 36
+  }
+ }
+}

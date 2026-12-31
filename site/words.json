@@ -1,0 +1,141 @@
+{
+ "mark": "<rect width=\"32\" height=\"32\" rx=\"7\" fill=\"#14302a\"/><path d=\"M8 5h16v22l-2.7-2-2.6 2-2.7-2-2.6 2-2.7-2L8 27z\" fill=\"#fff\"/><path d=\"M11 10.5h10M11 14.5h6\" stroke=\"#8fb5a3\" stroke-width=\"2\"/><path d=\"M12 19.5l2.6 2.6 5.6-6\" fill=\"none\" stroke=\"#b3261e\" stroke-width=\"2.4\"/>",
+ "lede": "On 308 test pages it let <b>120 straight through</b>, and 3 of those had a mistake. The other 188 went to a person, including all ten invoices with a sum mistake I planted.",
+ "results_head": "How well it does",
+ "results_sub": "Every page was marked against its published answers. A page counts as right only if every single field is right.",
+ "results_note": "Simple rules are a hand-written reader with no training: “take the last number on the row that says total”, and so on. Amounts, dates and numbers must match exactly. Names and addresses need 90% of their characters to match, because the answers contain typing mistakes.",
+ "ntrain": "1,304",
+ "sroie": {
+  "name": "Malaysian receipts",
+  "about": "158 real receipts from 49 groups of shops the reader never saw in training.",
+  "show": [
+   "company",
+   "address",
+   "date",
+   "total"
+  ],
+  "extra": "One bakery makes up 46 of these pages. Its invoices print several totals, and the reader picked the right one on just 1 of the 46. All 46 were sent to a person."
+ },
+ "cord": {
+  "name": "Indonesian receipts",
+  "about": "100 real receipts, mostly photos of restaurant bills.",
+  "show": [
+   "items",
+   "subtotal",
+   "tax",
+   "total",
+   "cash"
+  ]
+ },
+ "gst": {
+  "name": "Indian GST invoices (synthetic)",
+  "about": "50 made-up invoices, 20 of them in layouts kept out of training. They are cleaner than real scans, so expect lower scores on real ones.",
+  "show": [
+   "supplier_gstin",
+   "invoice_no",
+   "date",
+   "items",
+   "total"
+  ],
+  "extra": "Ten carry a planted mistake: a wrong total, tax or item price. All ten were caught."
+ },
+ "notes": [
+  "<b>It is careful, so it asks a lot.</b> A person still looks at 188 of the 308 pages. On 82 of those the reading was right and nothing was wrong with the page.",
+  "<b>A new layout can defeat it.</b> On the bakery’s invoices, adding five corrected pages to the training set barely helped: 4 of the remaining 41 were right, up from 2.",
+  "<b>Only one of the 3 mistakes was a misreading.</b> It read 2018 as 2020 on a faded date. In the other two, the reader matches the page and the published answer looks wrong. They still count as mistakes here.",
+  "<b>Sums cannot check a name or a date.</b> Those rely only on how sure the reader is.",
+  "<b>The GST results are from invented invoices.</b> Real Indian invoices have not been tested."
+ ],
+ "examples": [
+  {
+   "id": "cord-test-014",
+   "title": "Faded lunch bill",
+   "caption": "Real receipt from the CORD test set. Shop details were blurred by its publishers. The last item is printed as 20,000 and the total as 281,435.",
+   "fields": [
+    "subtotal",
+    "discount",
+    "service",
+    "tax",
+    "rounding",
+    "total",
+    "cash",
+    "change"
+   ]
+  },
+  {
+   "id": "cord-test-029",
+   "title": "Udon restaurant",
+   "caption": "Real receipt from the CORD test set. Shop details were blurred by its publishers.",
+   "fields": [
+    "subtotal",
+    "discount",
+    "service",
+    "tax",
+    "rounding",
+    "total",
+    "cash",
+    "change"
+   ]
+  },
+  {
+   "id": "gst2026-020",
+   "title": "GST invoice, wrong item price",
+   "caption": "Synthetic invoice. Every name and number on it is invented."
+  },
+  {
+   "id": "cord-test-053",
+   "title": "Café with service charge",
+   "caption": "Real receipt from the CORD test set. Shop details were blurred by its publishers.",
+   "fields": [
+    "subtotal",
+    "discount",
+    "service",
+    "tax",
+    "rounding",
+    "total",
+    "cash",
+    "change"
+   ]
+  },
+  {
+   "id": "cord-test-004",
+   "title": "Crumpled coffee bill",
+   "caption": "Real receipt from the CORD test set. Shop details were blurred by its publishers.",
+   "fields": [
+    "subtotal",
+    "discount",
+    "service",
+    "tax",
+    "rounding",
+    "total",
+    "cash",
+    "change"
+   ]
+  },
+  {
+   "id": "gst2026-019",
+   "title": "GST invoice, six items",
+   "caption": "Synthetic invoice. Every name and number on it is invented."
+  },
+  {
+   "id": "gst2026-035",
+   "title": "GST invoice, wrong total",
+   "caption": "Synthetic invoice. Every name and number on it is invented."
+  },
+  {
+   "id": "cord-test-060",
+   "title": "Dessert order",
+   "caption": "Real receipt from the CORD test set. Shop details were blurred by its publishers. It took the 14 in “14 Pcs” for a price.",
+   "fields": [
+    "subtotal",
+    "discount",
+    "service",
+    "tax",
+    "rounding",
+    "total",
+    "cash",
+    "change"
+   ]
+  }
+ ]
+}

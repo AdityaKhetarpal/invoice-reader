@@ -5,7 +5,10 @@ import datetime as dt
 import re
 from decimal import Decimal
 
-_NUM = re.compile(r"(?<![A-Za-z0-9])(?<!\d[:/])(-\s?)?(?:(?:rm|rp|rs|inr|idr|myr|usd)\.?\s*|[₹$]\s*)?(-?)\(?(\d{1,3}(?:[ ]?[.,]\s?\d{2,3})+|\d+(?:[.,]\s?\d{1,2})?)\)?(-)?(?![A-Za-z0-9%:/]|[.,]\d)", re.I)
+_NUM = re.compile(r"(?<![A-Za-z0-9])(?<!\d[:/])(-\s?)?(?:(?:rm|rp|rs|inr|idr|myr|usd)\.?\s*|[₹$]\s*)?(-?)\(?(\d{1,3}(?:[ ]?[.,]\s?\d{2,3})+|\d+(?:[.,]\s?\d{1,2})?)\)?(-)?(?:\s?(?:SR|ZRL?|OS|S|Z|T|E|N)(?![A-Za-z0-9]))?(?![A-Za-z0-9%:/]|[.,]\d)", re.I)
+
+
+_GAP = re.compile(r"^(\D{0,5}\d{1,3})[ :;'`](?=\d{3}\D{0,3}$)")
 
 
 def to_amount(s: str) -> Decimal | None:
@@ -31,6 +34,7 @@ def to_amount(s: str) -> Decimal | None:
 
 def find_amounts(text: str) -> list[tuple[int, int, Decimal, str]]:
     """Every amount in the text as (start, end, value, as written)."""
+    text = _GAP.sub(r"\1,", text)       # "18 000" and "18:000" are eighteen thousand
     out = []
     for m in _NUM.finditer(text):
         raw = m.group(0).strip()

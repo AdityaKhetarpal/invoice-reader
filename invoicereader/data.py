@@ -115,7 +115,7 @@ def cord(root: Path) -> list[dict]:
         marks, answers = [], {}
         for line in t["valid_line"]:
             role = CORD_ROLE.get(line["category"])
-            text = " ".join(w["text"] for w in line["words"])
+            " ".join(w["text"] for w in line["words"])
             if line["category"] == "sub_total.etc" and re.search("round|bulat", " ".join(w["text"] for w in line["words"]), re.I):
                 role = "rounding"
             ws = [w for w in line["words"] if not w["is_key"]] or line["words"]

@@ -13,7 +13,8 @@ import math
 import random
 import subprocess
 import sys
-from decimal import ROUND_HALF_UP, Decimal as D
+from decimal import ROUND_HALF_UP
+from decimal import Decimal as D
 from functools import lru_cache
 from pathlib import Path
 
@@ -204,7 +205,7 @@ def draw(f: dict, L: dict, r: random.Random) -> Image.Image:
     top = y - 8
 
     def row(vals, f_):
-        for (n, a, b, al), v in zip(spans, vals):
+        for (_n, a, b, al), v in zip(spans, vals):
             text(b - 10 if al == "r" else a + 10, y, v, f_, al)
     row([c[0] for c in cols], B)
     y += lh + 6

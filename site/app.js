@@ -125,7 +125,8 @@ function field(id, label, value, key, onset) {
 }
 function open(i) {
   page = PAGES[i];
-  now = {touched: false, fields: {...page.fields}, items: page.items.map((x) => ({...x}))};
+  const fields = Object.fromEntries(Object.entries(page.fields).map(([k, v]) => [k, MONEY.has(k) ? show(num(v)) : v]));
+  now = {touched: false, fields: {...fields}, items: page.items.map((x) => ({...x, amount: show(num(x.amount))}))};
   focused = null;
   document.querySelectorAll("#picker button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
   const img = $("shot");
@@ -133,13 +134,13 @@ function open(i) {
   $("cap").textContent = page.caption;
   $("fields").replaceChildren(...ORDER.filter((k) => k in page.fields).map((k) => {
     const box = el("div", {className: WIDE.has(k) ? "wide" : ""});
-    const inp = field("f-" + k, "", page.fields[k], k, (v) => { now.fields[k] = v; });
+    const inp = field("f-" + k, "", fields[k], k, (v) => { now.fields[k] = v; });
     if (MONEY.has(k)) inp.inputMode = "decimal";
     box.append(el("label", {htmlFor: "f-" + k, textContent: LABEL[k]}), inp);
     return box;
   }));
   $("items").replaceChildren(...(page.items.length ? [el("h3", {textContent: "Items"})] : []), ...page.items.map((it, j) => {
-    const inp = field("f-item" + j, null, it.amount, `Amount for ${it.name || "item " + (j + 1)}`, (v) => { now.items[j].amount = v; });
+    const inp = field("f-item" + j, null, now.items[j].amount, `Amount for ${it.name || "item " + (j + 1)}`, (v) => { now.items[j].amount = v; });
     inp.inputMode = "decimal";
     const name = el("span", {textContent: it.name || "Item " + (j + 1)});
     if (it.qty && it.rate) name.append(el("small", {textContent: `${+it.qty} at ${show(num(it.rate))}`}));

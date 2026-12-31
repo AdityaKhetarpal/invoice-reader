@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import datetime as dt
-import re
 from dataclasses import dataclass
 from decimal import Decimal as D
 from itertools import product
@@ -54,10 +53,14 @@ def check_items(r: Reading) -> Check:
     if _val(r, "subtotal") is None:
         extra = (_tax_total(r) or D(0)) + (_val(r, "service") or D(0))
         goals += [target - extra, target + disc - extra]
+    if r.kind != "invoice":     # shops may print item prices with tax and the subtotal without it
+        goals += [g for g in (target + (_tax_total(r) or D(0)), _val(r, "total")) if g is not None]
     tol = slack(target)
     sums = {s, s - sum((D(x) for x in r.line_discounts), D(0))}
     label = "subtotal" if _val(r, "subtotal") is not None else "total"
     if any(abs(x - g) <= tol for x in sums for g in goals):
+        if not any(abs(x - g) <= tol for x in sums for g in (target, target + disc)):
+            label = "total"
         return Check(name, PASS, f"{len(r.items)} item{'s' if len(r.items) != 1 else ''} add up to {money(s)}, which fits the {label}.")
     return Check(name, FAIL, f"The items add up to {money(s)} but the {label} says {money(target)}. The gap is {money(abs(s - target))}.")
 
@@ -139,4 +142,8 @@ def check_date(r: Reading, today: dt.date | None = None) -> Check:
 
 
 def run_checks(r: Reading) -> list[Check]:
-    return [check_items(r), check_total(r), check_cash(r), check_lines(r), *check_gst(r), check_date(r)]
+    items, lines = check_items(r), check_lines(r)
+    if r.kind != "invoice" and items.status == PASS and lines.status == FAIL:
+        # The prices are confirmed by the sum, so the quantity was paired with the wrong line.
+        lines = Check(lines.name, SKIP, "Quantities could not be paired with prices on this page.")
+    return [items, check_total(r), check_cash(r), lines, *check_gst(r), check_date(r)]

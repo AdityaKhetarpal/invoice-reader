@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Reader: reads receipts, checks the sums, asks when unsure</title>
+<meta name="description" content="A tool that turns scanned receipts and invoices into data, checks that the totals add up, and sends the doubtful ones to a person.">
+<meta property="og:title" content="Invoice Reader: reads receipts, checks the sums, asks when unsure">
+<meta property="og:description" content="Turns scanned receipts and invoices into data, checks that the totals add up, and sends the doubtful ones to a person.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(fonts/public-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#14302a;--soft:#4a625b;--paper:#fff;--bar:#e6f1ea;--line:#bcd2c6;--pen:#b3261e;--penbg:#fdecea;--ok:#17694a;--mark:#ffd84d;--deep:#14302a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,.brand,.verdict b,.big{font-family:Archivo,system-ui,sans-serif;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.4vw,4rem);line-height:1.04;font-weight:750;font-stretch:88%;letter-spacing:-.02em;margin:0;max-width:24ch}
+h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.15;font-weight:720;font-stretch:90%;letter-spacing:-.01em;margin:0 0 12px}
+h3{font-size:1.08rem;font-weight:700;margin:26px 0 8px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:9}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:750;text-decoration:none;font-size:1.1rem}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}nav a{text-decoration:none;padding:8px 0;font-size:.97rem}nav a:hover{text-decoration:underline}
+.hero{padding:44px 0 40px}
+.lede{font-size:clamp(1.08rem,1.8vw,1.28rem);max-width:62ch;margin:22px 0 0;color:var(--soft)}
+.lede b{color:var(--ink)}
+#desk{background:var(--bar);padding:44px 0 56px}
+.desk-head{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline}.desk-head h2{margin:0}.desk-head p{margin:0;color:var(--soft)}
+.picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0}
+.picker button{font:inherit;font-size:.93rem;line-height:1.3;text-align:left;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;min-height:64px}
+.picker button:hover{border-color:var(--ink)}
+.picker button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.picker small{display:block;font-size:.83rem;opacity:.85;margin-top:2px}
+.bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start}
+.paper{margin:0;min-width:0}
+.sheet{position:relative;background:#fff;border:1px solid var(--line);line-height:0;width:fit-content;max-width:100%;margin:0 auto}
+.sheet img{display:block;max-width:100%;max-height:760px;width:auto;height:auto}
+#marks i{position:absolute;border:2px solid var(--ok);background:rgba(23,105,74,.10);border-radius:2px;pointer-events:none}
+#marks i.on{border-color:#8a6a00;background:rgba(255,216,77,.5)}
+#marks i.bad{border-color:var(--pen);background:rgba(179,38,30,.13)}
+figcaption{font-size:.9rem;color:var(--soft);margin-top:10px;text-align:center}
+.read{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;min-width:0}
+.verdict{border-radius:6px;padding:14px 16px;background:#e3f3ea;color:#0d4a33}
+.verdict.ask{background:var(--penbg);color:#7d1a14}
+.verdict b{display:block;font-size:1.25rem;font-weight:750;line-height:1.25}
+.verdict p{margin:4px 0 0;font-size:.97rem}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.fields .wide{grid-column:1/-1}
+label{display:block;font-size:.88rem;color:var(--soft)}
+input{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-variant-numeric:tabular-nums;min-width:0}
+input:hover{border-color:var(--soft)}input.edited{background:#fff8d9;border-color:#a98500}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--bar)}
+.line span{overflow-wrap:anywhere;font-size:.97rem;line-height:1.35}.line small{display:block;color:var(--soft)}
+.line input{text-align:right}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--bar);line-height:1.4}
+.checks svg{margin-top:2px}.checks b{font-weight:650}.checks span{color:var(--soft);display:block;font-size:.95rem;overflow-wrap:anywhere}
+.checks .fail span{color:var(--pen)}
+button#reset,.btn{display:inline-block;font:inherit;font-weight:650;background:var(--deep);color:#fff;border:0;border-radius:6px;padding:12px 18px;cursor:pointer;text-decoration:none;margin-top:14px}
+button#reset[hidden]{display:none}
+#results{padding:64px 0 24px}
+.sub{color:var(--soft);max-width:66ch;margin:0 0 20px}
+.set{border-top:2px solid var(--ink);padding:22px 0 30px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 48px}
+.set h3{margin:0 0 6px;font-size:1.3rem}.set p{margin:0 0 10px;color:var(--soft)}
+.flow{display:flex;height:34px;border-radius:4px;overflow:hidden;gap:2px;margin:14px 0 10px}.flow i{display:block;min-width:3px}
+.f-auto{background:var(--ok)}.f-bad{background:var(--pen)}.f-ask{background:#b9cdc2}
+.extra{margin-top:14px!important}
+.legend{list-style:none;padding:0;margin:0;font-size:.95rem}.legend li{display:flex;gap:9px;align-items:baseline;padding:2px 0}.legend i{flex:none;width:12px;height:12px;border-radius:2px;transform:translateY(1px)}
+table{border-collapse:collapse;width:100%;font-size:.97rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 8px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+th:first-child,td:first-child{text-align:left;padding-left:0}thead th{color:var(--soft);font-size:.9rem;vertical-align:bottom}
+tbody tr:first-child th,tbody tr:first-child td{font-weight:700}
+.ours{background:var(--bar);font-weight:700}
+#how{padding:40px 0 64px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px}
+.steps,.notes{margin:0;padding-left:22px}.steps li,.notes li{margin:0 0 14px;max-width:60ch}
+footer{background:var(--deep);color:#dcebe3;padding:28px 0;font-size:.95rem}footer p{margin:4px 0;max-width:90ch}
+@media(max-width:860px){.bench,.set,.cols{grid-template-columns:minmax(0,1fr)}.sheet img{max-height:none}.hero{padding:28px 0 32px}.read{padding:18px}#results{padding-top:44px}}
+@media(max-width:520px){.wrap{padding:0 16px}.picker{grid-template-columns:repeat(2,minmax(0,1fr))}.line{grid-template-columns:minmax(0,1fr) 112px}
+th,td{padding:7px 5px;font-size:.9rem}nav{gap:0 16px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the examples</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="#start"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14302a"/><path d="M8 5h16v22l-2.7-2-2.6 2-2.7-2-2.6 2-2.7-2L8 27z" fill="#fff"/><path d="M11 10.5h10M11 14.5h6" stroke="#8fb5a3" stroke-width="2"/><path d="M12 19.5l2.6 2.6 5.6-6" fill="none" stroke="#b3261e" stroke-width="2.4"/></svg>Invoice Reader</a>
+<nav aria-label="Main"><a href="#desk">Try it</a><a href="#results">Results</a><a href="#how">How it works</a><a href="https://github.com/AdityaKhetarpal/invoice-reader">GitHub</a></nav>
+</div></header>
+<main>
+<section class="hero" id="start"><div class="wrap">
+<h1>It reads the receipt, does the sums, and asks a person when something is off</h1>
+<p class="lede">On 308 test pages it let <b>120 straight through</b>, and 3 of those had a mistake. The other 188 went to a person, including all ten invoices with a sum mistake I planted.</p>
+</div></section>
+
+<section id="desk" aria-labelledby="desk-h"><div class="wrap">
+<div class="desk-head"><h2 id="desk-h">Try it on test pages</h2>
+<p>Pick a page. Then change any number and watch the sums react.</p></div>
+<div class="picker" id="picker" role="group" aria-label="Test pages"></div>
+<div class="bench">
+<figure class="paper"><div class="sheet" id="sheet"><img id="shot" alt=""><div id="marks"></div></div><figcaption id="cap"></figcaption></figure>
+<div class="read">
+<div class="verdict" id="verdict" role="status"></div>
+<h3>What it read</h3>
+<div id="fields" class="fields"></div>
+<div id="items"></div>
+<h3>What the sums say</h3>
+<ul id="checks" class="checks"></ul>
+<button type="button" id="reset" hidden>Undo my changes</button>
+</div></div>
+</div></section>
+
+<section id="results"><div class="wrap">
+<h2>How well it does</h2><p class='sub'>Every page was marked against its published answers. A page counts as right only if every single field is right.</p><div class='set'><div><h3>Malaysian receipts</h3><p>158 real receipts from 49 groups of shops the reader never saw in training.</p><div class='flow' role='img' aria-label='21 right, 2 wrong, 135 sent to a person'><i class='f-auto' style='flex:21'></i><i class='f-bad' style='flex:2'></i><i class='f-ask' style='flex:135'></i></div><ul class='legend'><li><i class='f-auto'></i><span><b>21</b> went straight through and were fully right</span></li><li><i class='f-bad'></i><span><b>2</b> went through with a mistake</span></li><li><i class='f-ask'></i><span><b>135</b> were sent to a person</span></li></ul><p class='extra'>One bakery makes up 46 of these pages. Its invoices print several totals, and the reader picked the right one on just 1 of the 46. All 46 were sent to a person.</p></div><div><table><thead><tr><th scope='col'>Read correctly</th><th scope=col>Simple rules</th><th scope=col>This reader</th></tr></thead><tbody><tr><th scope='row'>All fields</th><td>70.7%</td><td class=ours>88.9%</td></tr><tr><th scope='row'>Shop or supplier</th><td>57.0%</td><td class=ours>93.0%</td></tr><tr><th scope='row'>Address</th><td>48.7%</td><td class=ours>96.2%</td></tr><tr><th scope='row'>Date</th><td>98.1%</td><td class=ours>98.1%</td></tr><tr><th scope='row'>Total</th><td>79.1%</td><td class=ours>68.4%</td></tr></tbody></table></div></div><div class='set'><div><h3>Indonesian receipts</h3><p>100 real receipts, mostly photos of restaurant bills.</p><div class='flow' role='img' aria-label='60 right, 1 wrong, 39 sent to a person'><i class='f-auto' style='flex:60'></i><i class='f-bad' style='flex:1'></i><i class='f-ask' style='flex:39'></i></div><ul class='legend'><li><i class='f-auto'></i><span><b>60</b> went straight through and were fully right</span></li><li><i class='f-bad'></i><span><b>1</b> went through with a mistake</span></li><li><i class='f-ask'></i><span><b>39</b> were sent to a person</span></li></ul></div><div><table><thead><tr><th scope='col'>Read correctly</th><th scope=col>Simple rules</th><th scope=col>This reader</th></tr></thead><tbody><tr><th scope='row'>All fields</th><td>65.9%</td><td class=ours>87.2%</td></tr><tr><th scope='row'>Every item price</th><td>58.0%</td><td class=ours>84.0%</td></tr><tr><th scope='row'>Before tax</th><td>64.2%</td><td class=ours>87.9%</td></tr><tr><th scope='row'>Tax</th><td>73%</td><td class=ours>90%</td></tr><tr><th scope='row'>Total</th><td>74.7%</td><td class=ours>88.4%</td></tr><tr><th scope='row'>Paid</th><td>59.0%</td><td class=ours>89.2%</td></tr></tbody></table></div></div><div class='set'><div><h3>Indian GST invoices (synthetic)</h3><p>50 made-up invoices, 20 of them in layouts kept out of training. They are cleaner than real scans, so expect lower scores on real ones.</p><div class='flow' role='img' aria-label='36 right, 0 wrong, 14 sent to a person'><i class='f-auto' style='flex:36'></i><i class='f-ask' style='flex:14'></i></div><ul class='legend'><li><i class='f-auto'></i><span><b>36</b> went straight through and were fully right</span></li><li><i class='f-bad'></i><span><b>0</b> went through with a mistake</span></li><li><i class='f-ask'></i><span><b>14</b> were sent to a person</span></li></ul><p class='extra'>Ten carry a planted mistake: a wrong total, tax or item price. All ten were caught.</p></div><div><table><thead><tr><th scope='col'>Read correctly</th><th scope=col>Simple rules</th><th scope=col>This reader</th></tr></thead><tbody><tr><th scope='row'>All fields</th><td>81.9%</td><td class=ours>99.5%</td></tr><tr><th scope='row'>Supplier GST number</th><td>100%</td><td class=ours>100%</td></tr><tr><th scope='row'>Invoice number</th><td>100%</td><td class=ours>100%</td></tr><tr><th scope='row'>Date</th><td>100%</td><td class=ours>100%</td></tr><tr><th scope='row'>Every item price</th><td>66%</td><td class=ours>96%</td></tr><tr><th scope='row'>Total</th><td>90%</td><td class=ours>100%</td></tr></tbody></table></div></div><p class='sub'>Simple rules are a hand-written reader with no training: “take the last number on the row that says total”, and so on. Amounts, dates and numbers must match exactly. Names and addresses need 90% of their characters to match, because the answers contain typing mistakes.</p>
+</div></section>
+
+<section id="how"><div class="wrap cols">
+<div><h2>How it works</h2>
+<ol class="steps">
+<li><b>Find the text.</b> A small open vision model, PP-OCR, finds each piece of text in the picture and where it sits.</li>
+<li><b>Decide what each number means.</b> A model trained on 1,304 pages looks at the words beside a number, its column and its place on the page, then labels it as an item price, tax, total and so on.</li>
+<li><b>Do the sums.</b> Plain arithmetic, no model: items against the subtotal, subtotal plus tax against the total, cash less change, quantity times rate. On Indian invoices it also checks both GST numbers and the kind of GST charged.</li>
+<li><b>Let it through, or ask.</b> Any failed sum goes to a person. So does a page the reader is not sure about. The bar for “sure” was set on separate pages, never on the test pages.</li>
+</ol></div>
+<div><h2>What to keep in mind</h2>
+<ul class="notes">
+<li><b>It is careful, so it asks a lot.</b> A person still looks at 188 of the 308 pages. On 82 of those the reading was right and nothing was wrong with the page.</li>
+<li><b>A new layout can defeat it.</b> On the bakery’s invoices, adding five corrected pages to the training set barely helped: 4 of the remaining 41 were right, up from 2.</li>
+<li><b>Only one of the 3 mistakes was a misreading.</b> It read 2018 as 2020 on a faded date. In the other two, the reader matches the page and the published answer looks wrong. They still count as mistakes here.</li>
+<li><b>Sums cannot check a name or a date.</b> Those rely only on how sure the reader is.</li>
+<li><b>The GST results are from invented invoices.</b> Real Indian invoices have not been tested.</li>
+</ul>
+<p><a class="btn" href="https://github.com/AdityaKhetarpal/invoice-reader">Run it on your own scans</a></p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Built by <a href="https://adityakhetarpal.vercel.app/">Aditya Khetarpal</a>.</p>
+<p>The Indonesian receipts shown are from <a href="https://github.com/clovaai/cord">CORD</a> by NAVER Clova, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and made smaller. The GST invoices are synthetic: every company, address and number on them is invented.</p></div></footer>
+<script>const PAGES = [{"id": "cord-test-014", "source": "cord", "title": "Faded lunch bill", "caption": "Real receipt from the CORD test set. Shop details were blurred by its publishers. The last item is printed as 20,000 and the total as 281,435.", "img": "img/cord-test-014.webp", "w": 731, "h": 1300, "auto": false, "reasons": ["The items add up to 220,000 but the subtotal says 238,000. The gap is 18,000."], "sums": true, "fields": {"total": "238000", "subtotal": "238000", "service": "17850", "cash": "200000", "tax": "25585"}, "boxes": {"total": [0.6622, 0.4269, 0.7622, 0.4481], "subtotal": [0.6622, 0.4269, 0.7622, 0.4481], "service": [0.6744, 0.4406, 0.7644, 0.4625], "cash": [0.6689, 0.5275, 0.7689, 0.5469], "tax": [0.6756, 0.4556, 0.7656, 0.4775], "company": [0.2722, 0.3294, 0.7578, 0.3494], "address": [0.2911, 0.3575, 0.4633, 0.3781]}, "items": [{"name": "RedVelvet Cheese Slc", "qty": "1", "rate": "", "amount": "38000", "box": [0.6756, 0.3306, 0.7578, 0.3487]}, {"name": "Chicken Baked Rice", "qty": "", "rate": "", "amount": "55000", "box": [0.6733, 0.3438, 0.7589, 0.3638]}, {"name": "Fish n Chips", "qty": "1", "rate": "", "amount": "65000", "box": [0.6744, 0.3581, 0.76, 0.3781]}, {"name": "Nushroom Soup", "qty": "1", "rate": "", "amount": "35000", "box": [0.6722, 0.3706, 0.76, 0.3925]}, {"name": "Chamonile", "qty": "1", "rate": "", "amount": "25000", "box": [0.6744, 0.3862, 0.7622, 0.4062]}, {"name": "i Iced Tea", "qty": "", "rate": "", "amount": "2000", "box": [0.6733, 0.3994, 0.7622, 0.4212]}], "line_discounts": []}, {"id": "cord-test-029", "source": "cord", "title": "Udon restaurant", "caption": "Real receipt from the CORD test set. Shop details were blurred by its publishers.", "img": "img/cord-test-029.webp", "w": 864, "h": 1296, "auto": true, "reasons": [], "sums": true, "fields": {"total": "145900", "subtotal": "132636", "cash": "145900", "tax": "13264"}, "boxes": {"total": [0.6285, 0.8974, 0.8657, 0.9406], "subtotal": [0.7118, 0.7724, 0.8657, 0.8025], "cash": [0.3726, 0.9051, 0.5367, 0.939], "tax": [0.7338, 0.804, 0.8657, 0.8341], "company": [0.044, 0.017, 0.0718, 0.0432], "address": [0.0289, 0.6312, 0.8947, 0.6659]}, "items": [{"name": "COLD OCHA", "qty": "1", "rate": "", "amount": "10909", "box": [0.7604, 0.4715, 0.8958, 0.5008]}, {"name": "BCA PROMO", "qty": "1", "rate": "", "amount": "54455", "box": [0.7604, 0.4977, 0.897, 0.5293]}, {"name": "SKEWERED SHUMAI", "qty": "1", "rate": "", "amount": "12727", "box": [0.7604, 0.5795, 0.897, 0.6119]}, {"name": "SKEWERED TOFU ROLL", "qty": "1", "rate": "", "amount": "12727", "box": [0.7593, 0.6042, 0.8958, 0.6389]}, {"name": "EBI TEMPURA", "qty": "1", "rate": "", "amount": "13636", "box": [0.7616, 0.635, 0.8947, 0.6659]}, {"name": "KITSUNE UDON (KIDS)", "qty": "1", "rate": "", "amount": "28182", "box": [0.7627, 0.662, 0.8958, 0.6921]}], "line_discounts": []}, {"id": "gst2026-020", "source": "gst", "title": "GST invoice, wrong item price", "caption": "Synthetic invoice. Every name and number on it is invented.", "img": "img/gst2026-020.webp", "w": 995, "h": 1046, "auto": false, "reasons": ["The items add up to 181,379 but the subtotal says 181,333.50. The gap is 45.50.", "School Notebook 200 pg: 25 x 58.75 is 1,468.75, not 1,514.25."], "sums": true, "fields": {"total": "197340.14", "subtotal": "181333.50", "igst": "16006.64", "date": "2026-06-29", "company": "Kaveriya Agencies Private Limited", "address": "Kochi - 682030, Kerala", "buyer": "Tamarind Technologies Private Limited", "supplier_gstin": "32AUIZH1893M4ZP", "buyer_gstin": "19VSFZJ8704A1ZT", "invoice_no": "00943"}, "boxes": {"total": [0.8271, 0.7256, 0.9307, 0.7486], "subtotal": [0.8271, 0.6673, 0.9296, 0.6902], "igst": [0.8412, 0.695, 0.9317, 0.7208], "date": [0.7879, 0.238, 0.9387, 0.2629], "company": [0.0613, 0.1128, 0.4915, 0.1453], "address": [0.0623, 0.174, 0.2513, 0.196], "buyer": [0.0623, 0.305, 0.3719, 0.3289], "supplier_gstin": [0.0623, 0.1998, 0.2955, 0.2228], "buyer_gstin": [0.0633, 0.3853, 0.2884, 0.4044], "invoice_no": [0.0633, 0.239, 0.2181, 0.261]}, "items": [{"name": "Cotton Bedsheet Double", "qty": "1", "rate": "1283.75", "amount": "1283.75", "box": [0.8513, 0.4608, 0.9327, 0.4866]}, {"name": "Packing Tape 48 mm", "qty": "8", "rate": "33.50", "amount": "268.00", "box": [0.8673, 0.4933, 0.9317, 0.5172]}, {"name": "Basmati Rice 25 kg", "qty": "50", "rate": "2519.75", "amount": "125987.50", "box": [0.8271, 0.5258, 0.9307, 0.5488]}, {"name": "School Notebook 200 pg", "qty": "25", "rate": "58.75", "amount": "1514.25", "box": [0.8503, 0.5564, 0.9327, 0.5822]}, {"name": "Copper Wire 1.5 sq mm", "qty": "25", "rate": "2060.50", "amount": "51512.50", "box": [0.8422, 0.5908, 0.9307, 0.6138]}, {"name": "LED Bulb 9W", "qty": "6", "rate": "135.50", "amount": "813.00", "box": [0.8663, 0.6224, 0.9317, 0.6463]}], "line_discounts": []}, {"id": "cord-test-053", "source": "cord", "title": "Café with service charge", "caption": "Real receipt from the CORD test set. Shop details were blurred by its publishers.", "img": "img/cord-test-053.webp", "w": 864, "h": 1296, "auto": true, "reasons": [], "sums": true, "fields": {"total": "123585", "subtotal": "107000", "service": "5350", "tax": "11235"}, "boxes": {"total": [0.8032, 0.7407, 0.9653, 0.7894], "subtotal": [0.8113, 0.6759, 0.963, 0.706], "service": [0.8472, 0.6991, 0.9641, 0.7269], "tax": [0.8264, 0.7199, 0.963, 0.7485], "company": [0.2998, 0.1227, 0.8148, 0.2816], "address": [0.2037, 0.5895, 0.9583, 0.6181]}, "items": [{"name": "Pecel Komplit + Nasi", "qty": "1", "rate": "", "amount": "42000", "box": [0.8252, 0.5903, 0.9583, 0.6173]}, {"name": "SOTO KUDUS", "qty": "1", "rate": "", "amount": "47000", "box": [0.8275, 0.6127, 0.9606, 0.6389]}, {"name": "Mineral Water", "qty": "2", "rate": "", "amount": "18000", "box": [0.831, 0.6343, 0.9618, 0.6613]}], "line_discounts": []}, {"id": "cord-test-004", "source": "cord", "title": "Crumpled coffee bill", "caption": "Real receipt from the CORD test set. Shop details were blurred by its publishers.", "img": "img/cord-test-004.webp", "w": 864, "h": 1296, "auto": false, "reasons": ["The items add up to 213,400 but the subtotal says 194,000. The gap is 19,400.", "200,000 paid less 28,400 change is 171,600, but the total says 194,000."], "sums": true, "fields": {"total": "194000", "subtotal": "194000", "cash": "200000", "change": "28400"}, "boxes": {"total": [0.7153, 0.5872, 0.86, 0.6258], "subtotal": [0.7153, 0.5872, 0.86, 0.6258], "cash": [0.7106, 0.6898, 0.8657, 0.7299], "change": [0.7118, 0.7269, 0.8495, 0.7654], "company": [0.0, 0.0995, 0.1019, 0.1543], "address": [0.0, 0.0995, 0.1019, 0.1543]}, "items": [{"name": "now ICE BLACKCOFFE", "qty": "", "rate": "", "amount": "82000", "box": [0.7106, 0.4259, 0.8484, 0.4676]}, {"name": "AVOCADD COFFEE", "qty": "", "rate": "", "amount": "61000", "box": [0.713, 0.4599, 0.8438, 0.4961]}, {"name": "elbe CHIKEN KATSU FF", "qty": "", "rate": "", "amount": "51000", "box": [0.7083, 0.4877, 0.8403, 0.527]}, {"name": "OI002SIT", "qty": "", "rate": "", "amount": "19400", "box": [0.713, 0.6211, 0.8495, 0.6597]}], "line_discounts": []}, {"id": "gst2026-019", "source": "gst", "title": "GST invoice, six items", "caption": "Synthetic invoice. Every name and number on it is invented.", "img": "img/gst2026-019.webp", "w": 1000, "h": 1036, "auto": true, "reasons": [], "sums": true, "fields": {"total": "34525.57", "subtotal": "31945.00", "igst": "2580.57", "date": "2026-06-27", "company": "Starfern Hardware LLP", "address": "61, Industrial Area Phase 2 Serial No. of Invoice: 26-27/183", "buyer": "Greenghat Enterprises LLP", "supplier_gstin": "07PBRZL3740R7ZQ", "buyer_gstin": "33BANZM9107C8Z3", "invoice_no": "26-27/183"}, "boxes": {"total": [0.812, 0.7114, 0.931, 0.7375], "subtotal": [0.842, 0.6496, 0.931, 0.6766], "igst": [0.851, 0.6786, 0.933, 0.7095], "date": [0.604, 0.1776, 0.763, 0.2056], "company": [0.062, 0.1216, 0.335, 0.1486], "address": [0.06, 0.1496, 0.871, 0.1805], "buyer": [0.06, 0.2828, 0.28, 0.3118], "supplier_gstin": [0.061, 0.2114, 0.314, 0.2365], "buyer_gstin": [0.062, 0.3668, 0.308, 0.3929], "invoice_no": [0.604, 0.1496, 0.871, 0.1766]}, "items": [{"name": "Ball Pen Blue (Box of 50)", "qty": "4", "rate": "153.50", "amount": "614.00", "box": [0.864, 0.4411, 0.93, 0.4701]}, {"name": "USB Keyboard", "qty": "5", "rate": "1012.50", "amount": "5062.50", "box": [0.85, 0.4749, 0.931, 0.5048]}, {"name": "LED Bulb 9W", "qty": "25", "rate": "75.50", "amount": "1887.50", "box": [0.85, 0.5087, 0.931, 0.5386]}, {"name": "Basmati Rice 25 kg", "qty": "10", "rate": "2031.00", "amount": "20310.00", "box": [0.842, 0.5444, 0.931, 0.5714]}, {"name": "Hand Towel Set of 6", "qty": "2", "rate": "519.75", "amount": "1039.50", "box": [0.851, 0.5763, 0.932, 0.6062]}, {"name": "Cotton Bedsheet Double", "qty": "3", "rate": "1010.50", "amount": "3031.50", "box": [0.851, 0.612, 0.931, 0.64]}], "line_discounts": []}, {"id": "gst2026-035", "source": "gst", "title": "GST invoice, wrong total", "caption": "Synthetic invoice. Every name and number on it is invented.", "img": "img/gst2026-035.webp", "w": 1008, "h": 1049, "auto": false, "reasons": ["The parts make 21,275 but the total says 21,175. The gap is 100.00."], "sums": true, "fields": {"total": "21175.00", "subtotal": "18411.50", "rounding": "0.08", "cgst": "1431.71", "sgst": "1431.71", "date": "2026-06-29", "company": "Bluebanyan Hardware Pvt Ltd", "address": "40, Industrial Area Phase 2 Jaipur - 302013, Rajasthan", "buyer": "Vindhyan Agencies", "supplier_gstin": "08EIDZO2638M5Z4", "buyer_gstin": "08MZEZQ2784S1ZG", "invoice_no": "26-27/812"}, "boxes": {"total": [0.7917, 0.7188, 0.9206, 0.7464], "subtotal": [0.8323, 0.5996, 0.9226, 0.6225], "rounding": [0.876, 0.6902, 0.9226, 0.715], "cgst": [0.8393, 0.6273, 0.9216, 0.654], "sgst": [0.8393, 0.6587, 0.9216, 0.6845], "date": [0.7123, 0.2526, 0.9355, 0.2774], "company": [0.0714, 0.1134, 0.4405, 0.1487], "address": [0.0714, 0.1487, 0.3095, 0.204], "buyer": [0.0694, 0.3117, 0.2391, 0.3432], "supplier_gstin": [0.0714, 0.2031, 0.377, 0.2297], "buyer_gstin": [0.0685, 0.3947, 0.377, 0.4242], "invoice_no": [0.0714, 0.244, 0.3125, 0.2688]}, "items": [{"name": "Packing Tape 48 mm", "qty": "10", "rate": "54.50", "amount": "545.00", "box": [0.8571, 0.4833, 0.9246, 0.511]}, {"name": "Copper Wire 1.5 sq mm", "qty": "12", "rate": "1200.00", "amount": "14400.00", "box": [0.8313, 0.5176, 0.9236, 0.5434]}, {"name": "Assam Tea 1 kg", "qty": "6", "rate": "577.75", "amount": "3466.50", "box": [0.8403, 0.552, 0.9226, 0.5777]}], "line_discounts": []}, {"id": "cord-test-060", "source": "cord", "title": "Dessert order", "caption": "Real receipt from the CORD test set. Shop details were blurred by its publishers. It took the 14 in “14 Pcs” for a price.", "img": "img/cord-test-060.webp", "w": 720, "h": 1280, "auto": false, "reasons": ["The items add up to 26,265 but the subtotal says 26,250. The gap is 15.00."], "sums": true, "fields": {"total": "26250", "subtotal": "26250"}, "boxes": {"total": [0.75, 0.6875, 0.9083, 0.7273], "subtotal": [0.7431, 0.6234, 0.9014, 0.6609], "company": [0.1625, 0.4102, 0.8694, 0.4484], "address": [0.1583, 0.4437, 0.2639, 0.4781]}, "items": [{"name": "Topping Milo Sparkle (untuk 1 Po", "qty": "", "rate": "", "amount": "1", "box": [0.781, 0.4102, 0.8031, 0.4484]}, {"name": "rsi)", "qty": "", "rate": "1250", "amount": "1250", "box": [0.7514, 0.468, 0.8778, 0.5031]}, {"name": "Bola Ubi Mini Original (14 Pcs", "qty": "", "rate": "", "amount": "14", "box": [0.7177, 0.5, 0.7875, 0.5367]}, {"name": "", "qty": "", "rate": "12500", "amount": "25000", "box": [0.7375, 0.5609, 0.8889, 0.5938]}], "line_discounts": []}];
+const $ = (id) => document.getElementById(id);
+const LABEL = {company: "Shop or supplier", address: "Address", buyer: "Customer", supplier_gstin: "Supplier GST number", buyer_gstin: "Customer GST number", invoice_no: "Invoice number", date: "Date", subtotal: "Before tax", discount: "Discount", service: "Service charge", tax: "Tax", cgst: "CGST", sgst: "SGST", igst: "IGST", rounding: "Rounding", total: "Total", cash: "Paid", change: "Change"};
+const ORDER = Object.keys(LABEL);
+const MONEY = new Set(["subtotal", "discount", "service", "tax", "cgst", "sgst", "igst", "rounding", "total", "cash", "change"]);
+const WIDE = new Set(["company", "buyer", "address"]);
+let page, now, focused = null;
+
+const num = (s) => {
+  const v = Math.round(parseFloat(String(s ?? "").replace(/[^\d.-]/g, "")) * 100);
+  return Number.isNaN(v) ? null : v;
+};
+const show = (c) => {
+  const v = c / 100, whole = c % 100 === 0 && Math.abs(v) >= 1000;
+  return v.toLocaleString(page.source === "gst" ? "en-IN" : "en", {minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2});
+};
+const get = (k) => (k in now.fields && now.fields[k].trim() !== "" ? num(now.fields[k]) : null);
+const slack = (t) => (t % 100 !== 0 || t < 100000 ? 6 : 100);
+
+/* The same sums as invoicereader/checks.py, in hundredths so nothing is lost to rounding. */
+function checks() {
+  const inv = page.source === "gst", out = [];
+  const add = (name, state, text) => out.push({name, state, text});
+  const total = get("total"), sub = get("subtotal"), disc = Math.abs(get("discount") || 0), svc = get("service") || 0, rnd = get("rounding") || 0;
+  const taxes = (inv ? ["cgst", "sgst", "igst"] : ["tax"]).map(get).filter((v) => v !== null);
+  const tax = taxes.reduce((a, b) => a + b, 0);
+  const goal = sub || total, amounts = now.items.map((i) => num(i.amount)).filter((v) => v !== null);
+  if (amounts.length && goal) {
+    const s = amounts.reduce((a, b) => a + b, 0), less = s - page.line_discounts.reduce((a, b) => a + Math.round(b * 100), 0);
+    const goals = [goal, goal + disc];
+    if (!sub) goals.push(goal - tax - svc, goal + disc - tax - svc);
+    const word = sub ? "subtotal" : "total", ok = [s, less].some((x) => goals.some((g) => Math.abs(x - g) <= slack(goal)));
+    add("Items add up", ok ? "pass" : "fail", ok ? `${amounts.length} item${amounts.length > 1 ? "s" : ""} add up to ${show(s)}, which fits the ${word}.` : `The items add up to ${show(s)} but the ${word} says ${show(goal)}. The gap is ${show(Math.abs(s - goal))}.`);
+  }
+  if (sub !== null && total !== null) {
+    const ways = [];
+    if (inv) ways.push([1, 1, 0, 1]);
+    else for (let m = 15; m >= 0; m--) ways.push([m >> 3 & 1, m >> 2 & 1, m >> 1 & 1, m & 1]);
+    const tol = inv ? 2 : slack(total);
+    const hit = ways.find(([a, b, c, d]) => [1, inv ? 1 : -1].some((sg) => Math.abs(sub + a * tax + b * svc - c * disc + sg * d * rnd - total) <= tol));
+    const s = sub + tax + svc - disc + rnd;
+    if (hit) {
+      const [a, b, c, d] = hit, bits = [show(sub)];
+      if (a && tax) bits.push(`tax ${show(tax)}`);
+      if (b && svc) bits.push(`service ${show(svc)}`);
+      if (c && disc) bits.push(`less discount ${show(disc)}`);
+      if (d && rnd) bits.push(`rounding ${show(rnd)}`);
+      add("Subtotal and tax make the total", "pass", bits.join(" + ") + ` = ${show(total)}.`);
+    } else add("Subtotal and tax make the total", "fail", `The parts make ${show(s)} but the total says ${show(total)}. The gap is ${show(Math.abs(s - total))}.`);
+  }
+  const cash = get("cash"), chg = get("change");
+  if (cash !== null && total !== null && (chg !== null || Math.abs(cash - total) <= slack(total))) {
+    const left = cash - Math.abs(chg || 0), ok = Math.abs(left - total) <= slack(total);
+    add("Paid less change is the total", ok ? "pass" : "fail", `${show(cash)} paid less ${show(Math.abs(chg || 0))} change is ${show(left)}` + (ok ? "." : `, but the total says ${show(total)}.`));
+  }
+  const rows = now.items.filter((i) => num(i.qty) && num(i.rate) && num(i.amount) !== null);
+  if (rows.length) {
+    const bad = rows.find((i) => Math.abs(num(i.qty) * num(i.rate) / 100 - num(i.amount)) > 2 + (inv ? 0 : slack(num(i.amount))));
+    add("Quantity times rate", bad ? "fail" : "pass", bad ? `${bad.name || "One line"}: ${+bad.qty} x ${show(num(bad.rate))} is ${show(num(bad.qty) * num(bad.rate) / 100)}, not ${show(num(bad.amount))}.` : `Quantity times rate matches on ${rows.length} line${rows.length > 1 ? "s" : ""}.`);
+  }
+  if (inv) {
+    const nums = ["supplier_gstin", "buyer_gstin"].map((k) => (now.fields[k] || "").trim().toUpperCase()), bad = nums.filter((g) => !gstOk(g));
+    add("GST numbers are valid", bad.length ? "fail" : "pass", bad.length ? `The check character is wrong on ${bad.map((b) => b || "a missing number").join(", ")}.` : "Both GST numbers have the right check character.");
+    const same = nums[0].slice(0, 2) === nums[1].slice(0, 2), [c, s, i] = ["cgst", "sgst", "igst"].map(get);
+    const ok = same ? i === null && c !== null && s !== null && Math.abs(c - s) <= 1 : i !== null && c === null && s === null;
+    add("Right kind of GST", ok ? "pass" : "fail", ok ? (same ? "Same state, so CGST and SGST are charged in equal parts." : "Different states, so IGST is charged.") : same ? "Same state needs equal CGST and SGST." : "Different states need IGST only.");
+  }
+  return out;
+}
+function gstOk(g) {
+  if (!/^\d{2}[A-Z]{5}\d{4}[A-Z][0-9A-Z]Z[0-9A-Z]$/.test(g)) return false;
+  const C = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let t = 0;
+  for (let i = 0; i < 14; i++) { const p = C.indexOf(g[i]) * (i % 2 ? 2 : 1); t += Math.floor(p / 36) + p % 36; }
+  return C[(36 - t % 36) % 36] === g[14];
+}
+
+const TICK = '<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Agrees"><circle cx="10" cy="10" r="10" fill="#17694a"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>';
+const CROSS = '<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Does not agree"><circle cx="10" cy="10" r="10" fill="#b3261e"/><path d="M6.5 6.5l7 7m0-7l-7 7" stroke="#fff" stroke-width="2.2"/></svg>';
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+function judge() {
+  const list = checks(), failed = list.filter((c) => c.state === "fail");
+  $("checks").replaceChildren(...list.map((c) => {
+    const li = el("li", {className: c.state});
+    li.innerHTML = c.state === "pass" ? TICK : CROSS;
+    li.append(el("div", {}, el("b", {textContent: c.name}), el("span", {textContent: c.text})));
+    return li;
+  }));
+  if (!list.length) $("checks").append(el("li", {textContent: "This page prints no sums that can be checked."}));
+  const v = $("verdict");
+  let ask, head, say;
+  if (!now.touched) {
+    ask = !page.auto;
+    head = ask ? "Sent to a person" : "Goes straight through";
+    say = ask ? page.reasons[0] : page.sums ? "The sums agree and every reading is clear." : "Every reading is clear. This page has no sums to check.";
+  } else {
+    ask = failed.length > 0;
+    head = ask ? "The sums do not agree" : "The sums agree now";
+    say = ask ? failed[0].text : "A person has checked this page, so it can be approved.";
+  }
+  v.className = "verdict" + (ask ? " ask" : "");
+  v.replaceChildren(el("b", {textContent: head}), el("p", {textContent: say}));
+  $("reset").hidden = !now.touched;
+  drawMarks();
+}
+function drawMarks() {
+  const m = $("marks");
+  m.replaceChildren();
+  const put = (key, box) => {
+    if (!box) return;
+    const i = el("i", {className: focused === key ? "on" : ""}), pad = 0.004;
+    Object.assign(i.style, {left: (box[0] - pad) * 100 + "%", top: (box[1] - pad / 2) * 100 + "%", width: (box[2] - box[0] + 2 * pad) * 100 + "%", height: (box[3] - box[1] + pad) * 100 + "%"});
+    m.append(i);
+  };
+  Object.keys(page.fields).forEach((k) => put(k, page.boxes[k]));
+  page.items.forEach((it, i) => put("item" + i, it.box));
+}
+function field(id, label, value, key, onset) {
+  const input = el("input", {id, value, autocomplete: "off", spellcheck: false});
+  if (label === null) input.setAttribute("aria-label", key);
+  input.addEventListener("focus", () => { focused = id.replace("f-", ""); drawMarks(); });
+  input.addEventListener("blur", () => { focused = null; drawMarks(); });
+  input.addEventListener("input", () => { onset(input.value); now.touched = true; input.classList.toggle("edited", input.value !== value); judge(); });
+  return input;
+}
+function open(i) {
+  page = PAGES[i];
+  const fields = Object.fromEntries(Object.entries(page.fields).map(([k, v]) => [k, MONEY.has(k) ? show(num(v)) : v]));
+  now = {touched: false, fields: {...fields}, items: page.items.map((x) => ({...x, amount: show(num(x.amount))}))};
+  focused = null;
+  document.querySelectorAll("#picker button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+  const img = $("shot");
+  img.width = page.w; img.height = page.h; img.src = page.img; img.alt = `${page.title}. The values read from it are listed next to it.`;
+  $("cap").textContent = page.caption;
+  $("fields").replaceChildren(...ORDER.filter((k) => k in page.fields).map((k) => {
+    const box = el("div", {className: WIDE.has(k) ? "wide" : ""});
+    const inp = field("f-" + k, "", fields[k], k, (v) => { now.fields[k] = v; });
+    if (MONEY.has(k)) inp.inputMode = "decimal";
+    box.append(el("label", {htmlFor: "f-" + k, textContent: LABEL[k]}), inp);
+    return box;
+  }));
+  $("items").replaceChildren(...(page.items.length ? [el("h3", {textContent: "Items"})] : []), ...page.items.map((it, j) => {
+    const inp = field("f-item" + j, null, now.items[j].amount, `Amount for ${it.name || "item " + (j + 1)}`, (v) => { now.items[j].amount = v; });
+    inp.inputMode = "decimal";
+    const name = el("span", {textContent: it.name || "Item " + (j + 1)});
+    if (it.qty && it.rate) name.append(el("small", {textContent: `${+it.qty} at ${show(num(it.rate))}`}));
+    return el("div", {className: "line"}, name, inp);
+  }));
+  judge();
+}
+PAGES.forEach((p, i) => {
+  const b = el("button", {type: "button"}, p.title, el("small", {textContent: p.auto ? "Goes straight through" : "Sent to a person"}));
+  b.addEventListener("click", () => open(i));
+  $("picker").append(b);
+});
+$("reset").addEventListener("click", () => open(PAGES.indexOf(page)));
+open(0);
+</script>
+</body>
+</html>

@@ -81,7 +81,7 @@ def amount_candidates(page: Page) -> list[Cand]:
     found = []
     for ri, row in enumerate(page.rows):
         for wi, w in enumerate(row):
-            if find_dates(w.text) or re.search(r"\d{1,2}:\d{2}", w.text):
+            if find_dates(w.text) or re.search(r"\d{1,2}:\d{2}(?!\d)", w.text):
                 continue
             for a, b, v, raw in find_amounts(w.text):
                 n = max(len(w.text), 1)
@@ -137,7 +137,7 @@ def date_candidates(page: Page) -> list[Cand]:
         if not any(find_dates(t) for t, _ in pieces) and len(row) > 1:
             pieces = [(texts[ri], row)]
         for t, ws in pieces:
-            for a, b, v, raw in find_dates(t):
+            for a, _b, v, raw in find_dates(t):
                 left = (" ".join(w.text for w in row if w.x1 <= ws[0].x0) + " " + t[:a]).strip()
                 ctx = left or (texts[ri - 1] if ri else "")
                 f = [ri / n, float(bool(re.search(r"dat|tgl|dated|tarikh", ctx, re.I))), float(bool(re.search(r"due|exp|valid|gst|print|before|until", texts[ri], re.I))),
@@ -203,8 +203,9 @@ def gstins(page: Page) -> list[Cand]:
         for w in row:
             t = re.sub(r"\s", "", w.text.upper())
             for m in re.finditer(r"(?=([0-9OQIZSB]{2}[A-Z0-9]{13})(?![A-Z0-9]))", t):
-                g = repair(m.group(1))
-                if re.match(r"^\d{2}[A-Z]{5}\d{4}[A-Z]", g):
+                raw, g = m.group(1), repair(m.group(1))
+                looks = 1 <= int(g[:2]) <= 38 and raw[13] in "Z27" and sum(c.isalpha() for c in raw[2:7]) >= 3 if g[:2].isdigit() else False
+                if looks and re.match(r"^\d{2}[A-Z]{5}\d{4}[A-Z]", g):
                     out.append(Cand(g, m.group(1), [w], "", [float(is_valid(g))], ri))
                     break
     return out

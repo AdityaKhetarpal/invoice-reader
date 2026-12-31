@@ -41,12 +41,12 @@ def result_block(src: str) -> str:
     n = R[src]["pages"]
     good, bad, ask = r["auto"] - r["auto_wrong"], r["auto_wrong"], n - r["auto"]
     bars = "".join(f"<i class='{c}' style='flex:{v}'></i>" for c, v in (("f-auto", good), ("f-bad", bad), ("f-ask", ask)) if v)
-    s = "" if bad == 1 else "s"
     legend = (f"<li><i class='f-auto'></i><span><b>{good}</b> went straight through and were fully right</span></li>"
-              f"<li><i class='f-bad'></i><span><b>{bad}</b> went through with a mistake{s if bad else ''}</span></li>".replace("mistakes<", "mistakes<")
+              f"<li><i class='f-bad'></i><span><b>{bad}</b> went through with a mistake</span></li>"
               + f"<li><i class='f-ask'></i><span><b>{ask}</b> were sent to a person</span></li>")
+    extra = f"<p class='extra'>{w['extra']}</p>" if w.get("extra") else ""
     return (f"<div class='set'><div><h3>{w['name']}</h3><p>{w['about']}</p>"
-            f"<div class='flow' role='img' aria-label='{good} right, {bad} wrong, {ask} sent to a person'>{bars}</div><ul class='legend'>{legend}</ul>{'<p class=extra>' + w['extra'] + '</p>' if w.get('extra') else ''}</div>"
+            f"<div class='flow' role='img' aria-label='{good} right, {bad} wrong, {ask} sent to a person'>{bars}</div><ul class='legend'>{legend}</ul>{extra}</div>"
             f"<div>{result_table(src)}</div></div>")
 
 
