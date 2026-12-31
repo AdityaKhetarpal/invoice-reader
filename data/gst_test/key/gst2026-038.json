@@ -1,0 +1,36 @@
+{
+ "supplier": "Jasminor Supplies & Co",
+ "supplier_gstin": "07DSAZQ2183Z4ZZ",
+ "buyer": "Jasminor Foods Pvt Ltd",
+ "buyer_gstin": "09HLZZE1865X3ZU",
+ "invoice_no": "GST/26-27/0180",
+ "date": "2026-07-20",
+ "items": [
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 12,
+   "rate": "87.50",
+   "amount": "1050.00"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 20,
+   "rate": "4853.00",
+   "amount": "97087.50"
+  }
+ ],
+ "taxable": "98110.00",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "17659.80",
+ "round_off": "0.00",
+ "total": "115769.80",
+ "planted": "item",
+ "layout": 8,
+ "scan": "scan",
+ "synthetic": true
+}

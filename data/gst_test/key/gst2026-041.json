@@ -1,0 +1,68 @@
+{
+ "supplier": "Greenghat Textiles & Co",
+ "supplier_gstin": "29NZMZI3441F4ZB",
+ "buyer": "Suryodha Foods",
+ "buyer_gstin": "29OOTZF1387J2ZC",
+ "invoice_no": "00855",
+ "date": "2026-07-20",
+ "items": [
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 3,
+   "rate": "307.50",
+   "amount": "922.50"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 12,
+   "rate": "88.25",
+   "amount": "1059.00"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 1,
+   "rate": "182.00",
+   "amount": "182.00"
+  },
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 50,
+   "rate": "1280.50",
+   "amount": "64025.00"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 3,
+   "rate": "5065.25",
+   "amount": "15195.75"
+  },
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 5,
+   "rate": "1840.00",
+   "amount": "9200.00"
+  }
+ ],
+ "taxable": "90584.25",
+ "cgst": "1982.64",
+ "sgst": "3963.28",
+ "igst": "0",
+ "round_off": "0.19",
+ "total": "98511.00",
+ "planted": "tax",
+ "layout": 1,
+ "scan": "scan",
+ "synthetic": true
+}

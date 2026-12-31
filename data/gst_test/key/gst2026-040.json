@@ -1,0 +1,52 @@
+{
+ "supplier": "Monsoona Stationers Pvt Ltd",
+ "supplier_gstin": "33NXJZR0952P9ZS",
+ "buyer": "Jasminor Industries Pvt Ltd",
+ "buyer_gstin": "33VHSZN2800Z3Z7",
+ "invoice_no": "INV-0595",
+ "date": "2026-11-13",
+ "items": [
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 8,
+   "rate": "184.50",
+   "amount": "1476.00"
+  },
+  {
+   "name": "Hand Towel Set of 6",
+   "hsn": "6302",
+   "gst": 5,
+   "qty": 25,
+   "rate": "242.00",
+   "amount": "6050.00"
+  },
+  {
+   "name": "Corrugated Box 12x10x8",
+   "hsn": "4819",
+   "gst": 18,
+   "qty": 10,
+   "rate": "28.75",
+   "amount": "287.50"
+  },
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 8,
+   "rate": "965.75",
+   "amount": "7726.00"
+  }
+ ],
+ "taxable": "15539.50",
+ "cgst": "503.12",
+ "sgst": "503.12",
+ "igst": "0",
+ "round_off": "0.26",
+ "total": "16546.00",
+ "planted": null,
+ "layout": 0,
+ "scan": "clean",
+ "synthetic": true
+}

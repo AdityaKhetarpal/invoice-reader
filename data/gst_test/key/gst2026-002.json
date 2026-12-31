@@ -1,0 +1,68 @@
+{
+ "supplier": "Redchilli Enterprises & Co",
+ "supplier_gstin": "09PLDZG6738E8ZY",
+ "buyer": "Neelgagan Enterprises Pvt Ltd",
+ "buyer_gstin": "09OSRZC9996Z4ZQ",
+ "invoice_no": "GST/26-27/0124",
+ "date": "2026-04-23",
+ "items": [
+  {
+   "name": "Wall Paint White 10L",
+   "hsn": "3209",
+   "gst": 18,
+   "qty": 5,
+   "rate": "2697.00",
+   "amount": "13485.00"
+  },
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 10,
+   "rate": "1352.75",
+   "amount": "13527.50"
+  },
+  {
+   "name": "School Notebook 200 pg",
+   "hsn": "4820",
+   "gst": 12,
+   "qty": 10,
+   "rate": "76.00",
+   "amount": "760.00"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 50,
+   "rate": "216.75",
+   "amount": "10837.50"
+  },
+  {
+   "name": "Ball Pen Blue (Box of 50)",
+   "hsn": "9608",
+   "gst": 18,
+   "qty": 5,
+   "rate": "381.75",
+   "amount": "1908.75"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 3,
+   "rate": "427.75",
+   "amount": "1283.25"
+  }
+ ],
+ "taxable": "41802.00",
+ "cgst": "3739.38",
+ "sgst": "3739.38",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "49280.76",
+ "planted": null,
+ "layout": 2,
+ "scan": "clean",
+ "synthetic": true
+}

@@ -1,0 +1,28 @@
+{
+ "supplier": "Lotusfield Textiles Private Limited",
+ "supplier_gstin": "27VHWZH1436Z4ZV",
+ "buyer": "Greenghat Agencies",
+ "buyer_gstin": "27ECUZV5750V3ZA",
+ "invoice_no": "00529",
+ "date": "2026-10-10",
+ "items": [
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 6,
+   "rate": "2087.75",
+   "amount": "12599.00"
+  }
+ ],
+ "taxable": "12526.50",
+ "cgst": "313.16",
+ "sgst": "313.16",
+ "igst": "0",
+ "round_off": "0.18",
+ "total": "13153.00",
+ "planted": "item",
+ "layout": 3,
+ "scan": "scan",
+ "synthetic": true
+}

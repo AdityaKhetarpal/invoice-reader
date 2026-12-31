@@ -1,0 +1,60 @@
+{
+ "supplier": "Kaveriya Electricals Private Limited",
+ "supplier_gstin": "27QHNZD5735F1ZB",
+ "buyer": "Brightpeak Technologies Private Limited",
+ "buyer_gstin": "19ZJIZY7121Z2ZG",
+ "invoice_no": "GST/26-27/0374",
+ "date": "2026-05-09",
+ "items": [
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 2,
+   "rate": "902.25",
+   "amount": "1804.50"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 10,
+   "rate": "77.75",
+   "amount": "777.50"
+  },
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 10,
+   "rate": "301.50",
+   "amount": "3015.00"
+  },
+  {
+   "name": "Wall Paint White 10L",
+   "hsn": "3209",
+   "gst": 18,
+   "qty": 6,
+   "rate": "1803.50",
+   "amount": "10821.00"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 1,
+   "rate": "189.25",
+   "amount": "189.25"
+  }
+ ],
+ "taxable": "16607.25",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "2573.82",
+ "round_off": "-0.07",
+ "total": "19181.00",
+ "planted": null,
+ "layout": 4,
+ "scan": "scan",
+ "synthetic": true
+}

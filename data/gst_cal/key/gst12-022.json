@@ -1,0 +1,28 @@
+{
+ "supplier": "Monsoona Supplies Private Limited",
+ "supplier_gstin": "09NYWZV5148D4ZO",
+ "buyer": "Tamarind Textiles LLP",
+ "buyer_gstin": "32YMJZU2312C4Z8",
+ "invoice_no": "INV-0811",
+ "date": "2026-07-06",
+ "items": [
+  {
+   "name": "Copper Wire 1.5 sq mm",
+   "hsn": "8544",
+   "gst": 18,
+   "qty": 10,
+   "rate": "1641.50",
+   "amount": "16469.50"
+  }
+ ],
+ "taxable": "16415.00",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "2954.70",
+ "round_off": "0.30",
+ "total": "19370.00",
+ "planted": "item",
+ "layout": 4,
+ "scan": "scan",
+ "synthetic": true
+}

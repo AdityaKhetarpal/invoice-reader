@@ -1,0 +1,44 @@
+{
+ "supplier": "Tamarind Industries & Co",
+ "supplier_gstin": "29OJIZX8328A6ZR",
+ "buyer": "Starfern Electricals Private Limited",
+ "buyer_gstin": "29QBXZM6050L9ZL",
+ "invoice_no": "00937",
+ "date": "2026-11-10",
+ "items": [
+  {
+   "name": "Steel Water Bottle 1L",
+   "hsn": "7323",
+   "gst": 18,
+   "qty": 20,
+   "rate": "383.25",
+   "amount": "7665.00"
+  },
+  {
+   "name": "Assam Tea 1 kg",
+   "hsn": "0902",
+   "gst": 5,
+   "qty": 2,
+   "rate": "493.75",
+   "amount": "987.50"
+  },
+  {
+   "name": "Wall Paint White 10L",
+   "hsn": "3209",
+   "gst": 18,
+   "qty": 12,
+   "rate": "2737.00",
+   "amount": "32844.00"
+  }
+ ],
+ "taxable": "41496.50",
+ "cgst": "3670.50",
+ "sgst": "3670.50",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "48837.50",
+ "planted": null,
+ "layout": 5,
+ "scan": "scan",
+ "synthetic": true
+}

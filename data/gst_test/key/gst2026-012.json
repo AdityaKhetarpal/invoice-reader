@@ -1,0 +1,68 @@
+{
+ "supplier": "Sandalwick Agencies Private Limited",
+ "supplier_gstin": "09VSRZE1770A5ZN",
+ "buyer": "Sandalwick Traders LLP",
+ "buyer_gstin": "07RXQZH7713V6Z8",
+ "invoice_no": "00356",
+ "date": "2026-09-10",
+ "items": [
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 1,
+   "rate": "1341.50",
+   "amount": "1341.50"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 3,
+   "rate": "5503.00",
+   "amount": "16509.00"
+  },
+  {
+   "name": "Ceiling Fan 1200 mm",
+   "hsn": "8414",
+   "gst": 18,
+   "qty": 4,
+   "rate": "2149.00",
+   "amount": "8596.00"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 4,
+   "rate": "147.50",
+   "amount": "590.00"
+  },
+  {
+   "name": "Steel Water Bottle 1L",
+   "hsn": "7323",
+   "gst": 18,
+   "qty": 25,
+   "rate": "307.25",
+   "amount": "7681.25"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 50,
+   "rate": "368.25",
+   "amount": "18412.50"
+  }
+ ],
+ "taxable": "53130.25",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "9563.45",
+ "round_off": "0.30",
+ "total": "62694.00",
+ "planted": null,
+ "layout": 2,
+ "scan": "clean",
+ "synthetic": true
+}

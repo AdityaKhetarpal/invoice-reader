@@ -1,0 +1,36 @@
+{
+ "supplier": "Copperkite Supplies Pvt Ltd",
+ "supplier_gstin": "36TWIZR9306X4Z2",
+ "buyer": "Starfern Electricals Private Limited",
+ "buyer_gstin": "36IVRZE1662Z5ZJ",
+ "invoice_no": "INV-0978",
+ "date": "2026-11-10",
+ "items": [
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 3,
+   "rate": "270.00",
+   "amount": "810.00"
+  },
+  {
+   "name": "Ceiling Fan 1200 mm",
+   "hsn": "8414",
+   "gst": 18,
+   "qty": 12,
+   "rate": "2607.25",
+   "amount": "31287.00"
+  }
+ ],
+ "taxable": "32097.00",
+ "cgst": "2864.43",
+ "sgst": "2864.43",
+ "igst": "0",
+ "round_off": "0.14",
+ "total": "37826.00",
+ "planted": null,
+ "layout": 5,
+ "scan": "scan",
+ "synthetic": true
+}

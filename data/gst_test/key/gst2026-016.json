@@ -1,0 +1,36 @@
+{
+ "supplier": "Greenghat Electricals & Co",
+ "supplier_gstin": "08PEDZZ2359R4ZG",
+ "buyer": "Peacockhill Textiles",
+ "buyer_gstin": "08TUSZB9178K5ZM",
+ "invoice_no": "INV-0473",
+ "date": "2026-11-26",
+ "items": [
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 50,
+   "rate": "5791.75",
+   "amount": "289587.50"
+  },
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 8,
+   "rate": "389.75",
+   "amount": "3118.00"
+  }
+ ],
+ "taxable": "292705.50",
+ "cgst": "26343.50",
+ "sgst": "26343.50",
+ "igst": "0",
+ "round_off": "0.50",
+ "total": "345393.00",
+ "planted": null,
+ "layout": 6,
+ "scan": "poor",
+ "synthetic": true
+}

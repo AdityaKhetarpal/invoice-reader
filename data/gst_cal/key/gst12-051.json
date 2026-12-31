@@ -1,0 +1,36 @@
+{
+ "supplier": "Starfern Electricals & Co",
+ "supplier_gstin": "07OBXZC6160Z5ZC",
+ "buyer": "Jasminor Industries Pvt Ltd",
+ "buyer_gstin": "07WITZF3709H4ZV",
+ "invoice_no": "GST/26-27/0297",
+ "date": "2026-11-16",
+ "items": [
+  {
+   "name": "Ceiling Fan 1200 mm",
+   "hsn": "8414",
+   "gst": 18,
+   "qty": 1,
+   "rate": "2338.00",
+   "amount": "2338.00"
+  },
+  {
+   "name": "School Notebook 200 pg",
+   "hsn": "4820",
+   "gst": 12,
+   "qty": 50,
+   "rate": "48.50",
+   "amount": "2425.00"
+  }
+ ],
+ "taxable": "4763.00",
+ "cgst": "355.92",
+ "sgst": "355.92",
+ "igst": "0",
+ "round_off": "0.16",
+ "total": "5475.00",
+ "planted": null,
+ "layout": 3,
+ "scan": "scan",
+ "synthetic": true
+}

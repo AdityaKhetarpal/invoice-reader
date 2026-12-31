@@ -1,0 +1,68 @@
+{
+ "supplier": "Silverneem Agencies Pvt Ltd",
+ "supplier_gstin": "19VKMZU6951T8ZC",
+ "buyer": "Mangrovia Foods Pvt Ltd",
+ "buyer_gstin": "19LNYZV7420S6ZH",
+ "invoice_no": "26-27/387",
+ "date": "2026-10-01",
+ "items": [
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 6,
+   "rate": "909.50",
+   "amount": "5457.00"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 5,
+   "rate": "152.75",
+   "amount": "763.75"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 5,
+   "rate": "3703.75",
+   "amount": "18518.75"
+  },
+  {
+   "name": "Steel Water Bottle 1L",
+   "hsn": "7323",
+   "gst": 18,
+   "qty": 20,
+   "rate": "346.25",
+   "amount": "6925.00"
+  },
+  {
+   "name": "Wall Paint White 10L",
+   "hsn": "3209",
+   "gst": 18,
+   "qty": 1,
+   "rate": "2211.25",
+   "amount": "2211.25"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 20,
+   "rate": "146.00",
+   "amount": "2920.00"
+  }
+ ],
+ "taxable": "36795.75",
+ "cgst": "3311.62",
+ "sgst": "3311.62",
+ "igst": "0",
+ "round_off": "0.01",
+ "total": "43419.00",
+ "planted": null,
+ "layout": 5,
+ "scan": "poor",
+ "synthetic": true
+}

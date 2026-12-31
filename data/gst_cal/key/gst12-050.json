@@ -1,0 +1,44 @@
+{
+ "supplier": "Mangrovia Traders",
+ "supplier_gstin": "09JRGZY3046L5Z8",
+ "buyer": "Starfern Packaging Pvt Ltd",
+ "buyer_gstin": "09QDKZI6848J2ZX",
+ "invoice_no": "26-27/543",
+ "date": "2026-11-12",
+ "items": [
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 5,
+   "rate": "2650.50",
+   "amount": "13252.50"
+  },
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 5,
+   "rate": "1881.75",
+   "amount": "9408.75"
+  },
+  {
+   "name": "Ball Pen Blue (Box of 50)",
+   "hsn": "9608",
+   "gst": 18,
+   "qty": 10,
+   "rate": "158.00",
+   "amount": "1580.00"
+  }
+ ],
+ "taxable": "24241.25",
+ "cgst": "1320.30",
+ "sgst": "1320.30",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "26881.85",
+ "planted": null,
+ "layout": 2,
+ "scan": "scan",
+ "synthetic": true
+}

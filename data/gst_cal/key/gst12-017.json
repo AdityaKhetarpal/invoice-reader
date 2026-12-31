@@ -1,0 +1,52 @@
+{
+ "supplier": "Kaveriya Electricals & Co",
+ "supplier_gstin": "09KADZK6943H5ZK",
+ "buyer": "Marigold Traders",
+ "buyer_gstin": "09EGYZW0163X4Z1",
+ "invoice_no": "00112",
+ "date": "2026-04-27",
+ "items": [
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 3,
+   "rate": "1661.50",
+   "amount": "4984.50"
+  },
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 20,
+   "rate": "786.75",
+   "amount": "15762.50"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 8,
+   "rate": "70.75",
+   "amount": "566.00"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 6,
+   "rate": "203.25",
+   "amount": "1219.50"
+  }
+ ],
+ "taxable": "22505.00",
+ "cgst": "678.68",
+ "sgst": "678.68",
+ "igst": "0",
+ "round_off": "-0.36",
+ "total": "23862.00",
+ "planted": "item",
+ "layout": 5,
+ "scan": "scan",
+ "synthetic": true
+}

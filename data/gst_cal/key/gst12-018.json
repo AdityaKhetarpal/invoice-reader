@@ -1,0 +1,36 @@
+{
+ "supplier": "Jasminor Agencies LLP",
+ "supplier_gstin": "09YKWZA5099F9Z7",
+ "buyer": "Sandalwick Packaging",
+ "buyer_gstin": "09CKDZB7971V2ZK",
+ "invoice_no": "INV-0484",
+ "date": "2026-11-03",
+ "items": [
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 2,
+   "rate": "443.25",
+   "amount": "886.50"
+  },
+  {
+   "name": "Wall Paint White 10L",
+   "hsn": "3209",
+   "gst": 18,
+   "qty": 1,
+   "rate": "3339.50",
+   "amount": "3339.50"
+  }
+ ],
+ "taxable": "4226.00",
+ "cgst": "380.34",
+ "sgst": "380.34",
+ "igst": "0",
+ "round_off": "0.32",
+ "total": "4987.00",
+ "planted": null,
+ "layout": 0,
+ "scan": "scan",
+ "synthetic": true
+}

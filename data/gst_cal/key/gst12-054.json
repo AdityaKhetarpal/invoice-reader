@@ -1,0 +1,68 @@
+{
+ "supplier": "Tamarind Supplies & Co",
+ "supplier_gstin": "27UTJZA1127O2ZJ",
+ "buyer": "Suryodha Hardware & Co",
+ "buyer_gstin": "29DINZE6192Y4Z5",
+ "invoice_no": "00788",
+ "date": "2026-07-15",
+ "items": [
+  {
+   "name": "Ball Pen Blue (Box of 50)",
+   "hsn": "9608",
+   "gst": 18,
+   "qty": 6,
+   "rate": "212.25",
+   "amount": "1273.50"
+  },
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 6,
+   "rate": "650.75",
+   "amount": "3904.50"
+  },
+  {
+   "name": "Steel Water Bottle 1L",
+   "hsn": "7323",
+   "gst": 18,
+   "qty": 6,
+   "rate": "632.25",
+   "amount": "3793.50"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 1,
+   "rate": "4804.50",
+   "amount": "4804.50"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 8,
+   "rate": "205.75",
+   "amount": "1646.00"
+  },
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 6,
+   "rate": "2908.25",
+   "amount": "17449.50"
+  }
+ ],
+ "taxable": "32871.50",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "3140.85",
+ "round_off": "-0.35",
+ "total": "36012.00",
+ "planted": null,
+ "layout": 0,
+ "scan": "scan",
+ "synthetic": true
+}

@@ -1,0 +1,28 @@
+{
+ "supplier": "Kaveriya Foods",
+ "supplier_gstin": "32GFHZH8102G6Z2",
+ "buyer": "Lotusfield Hardware",
+ "buyer_gstin": "32XNOZL3427J8ZI",
+ "invoice_no": "26-27/622",
+ "date": "2026-12-03",
+ "items": [
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 12,
+   "rate": "1891.75",
+   "amount": "22701.00"
+  }
+ ],
+ "taxable": "22701.00",
+ "cgst": "567.53",
+ "sgst": "567.53",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "23836.06",
+ "planted": null,
+ "layout": 5,
+ "scan": "poor",
+ "synthetic": true
+}

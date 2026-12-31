@@ -1,0 +1,36 @@
+{
+ "supplier": "Bluebanyan Supplies & Co",
+ "supplier_gstin": "32IYYZP7814K1ZV",
+ "buyer": "Suryodha Enterprises",
+ "buyer_gstin": "32AFHZO8173V9ZO",
+ "invoice_no": "SB00907",
+ "date": "2026-10-15",
+ "items": [
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 6,
+   "rate": "156.50",
+   "amount": "939.00"
+  },
+  {
+   "name": "Sunflower Oil 15L Tin",
+   "hsn": "1512",
+   "gst": 5,
+   "qty": 6,
+   "rate": "1811.25",
+   "amount": "10867.50"
+  }
+ ],
+ "taxable": "11806.50",
+ "cgst": "356.20",
+ "sgst": "356.20",
+ "igst": "0",
+ "round_off": "0.10",
+ "total": "12519.00",
+ "planted": null,
+ "layout": 4,
+ "scan": "scan",
+ "synthetic": true
+}

@@ -1,0 +1,52 @@
+{
+ "supplier": "Vindhyan Hardware LLP",
+ "supplier_gstin": "36DCCZT2873X7ZM",
+ "buyer": "Silverneem Electricals Pvt Ltd",
+ "buyer_gstin": "36NHLZK5525B6ZH",
+ "invoice_no": "SB00924",
+ "date": "2026-07-14",
+ "items": [
+  {
+   "name": "Ball Pen Blue (Box of 50)",
+   "hsn": "9608",
+   "gst": 18,
+   "qty": 20,
+   "rate": "154.75",
+   "amount": "3095.00"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 5,
+   "rate": "529.25",
+   "amount": "2646.25"
+  },
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 12,
+   "rate": "702.50",
+   "amount": "8430.00"
+  },
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 3,
+   "rate": "1185.75",
+   "amount": "3557.25"
+  }
+ ],
+ "taxable": "17728.50",
+ "cgst": "1595.57",
+ "sgst": "1595.57",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "20919.64",
+ "planted": null,
+ "layout": 1,
+ "scan": "scan",
+ "synthetic": true
+}

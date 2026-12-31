@@ -1,0 +1,68 @@
+{
+ "supplier": "Sandalwick Hardware Private Limited",
+ "supplier_gstin": "27KKXZV8080M6ZU",
+ "buyer": "Lotusfield Supplies",
+ "buyer_gstin": "27HWLZY5736N7ZI",
+ "invoice_no": "GST/26-27/0159",
+ "date": "2026-11-13",
+ "items": [
+  {
+   "name": "Copper Wire 1.5 sq mm",
+   "hsn": "8544",
+   "gst": 18,
+   "qty": 10,
+   "rate": "2098.50",
+   "amount": "20985.00"
+  },
+  {
+   "name": "Hand Towel Set of 6",
+   "hsn": "6302",
+   "gst": 5,
+   "qty": 6,
+   "rate": "282.25",
+   "amount": "1693.50"
+  },
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 2,
+   "rate": "1309.75",
+   "amount": "2619.50"
+  },
+  {
+   "name": "Corrugated Box 12x10x8",
+   "hsn": "4819",
+   "gst": 18,
+   "qty": 10,
+   "rate": "42.75",
+   "amount": "427.50"
+  },
+  {
+   "name": "Ceiling Fan 1200 mm",
+   "hsn": "8414",
+   "gst": 18,
+   "qty": 5,
+   "rate": "1743.25",
+   "amount": "8716.25"
+  },
+  {
+   "name": "Packing Tape 48 mm",
+   "hsn": "3919",
+   "gst": 18,
+   "qty": 25,
+   "rate": "42.25",
+   "amount": "1056.25"
+  }
+ ],
+ "taxable": "35498.00",
+ "cgst": "3084.74",
+ "sgst": "3084.74",
+ "igst": "0",
+ "round_off": "-0.48",
+ "total": "41667.00",
+ "planted": null,
+ "layout": 0,
+ "scan": "scan",
+ "synthetic": true
+}

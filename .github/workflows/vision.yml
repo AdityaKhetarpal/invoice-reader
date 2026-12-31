@@ -1,0 +1,65 @@
+name: Vision model
+# Runs Qwen3-VL on GitHub's free computers and saves its answers to the repository.
+on:
+  workflow_dispatch:
+    inputs:
+      shards: {description: How many machines share the work, default: "20"}
+      limit: {description: Pages per machine (empty for all), default: ""}
+      model: {description: 2B or 4B, default: "4B"}
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {list: "${{ steps.s.outputs.list }}"}
+    steps:
+      - id: s
+        run: echo "list=$(python3 -c 'import json;print(json.dumps(list(range(${{ inputs.shards }}))))')" >> "$GITHUB_OUTPUT"
+  read:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix: {shard: "${{ fromJson(needs.plan.outputs.list) }}"}
+    env: {M: "Qwen3VL-${{ inputs.model }}-Instruct"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow pyarrow
+      - name: Get the pictures
+        run: |
+          git clone -q --depth 1 https://github.com/zzzDavid/ICDAR-2019-SROIE /tmp/sroie
+          python scripts/get_cord.py /tmp/cord --only test validation
+      - name: Get llama.cpp and the model
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          url=$(gh api repos/ggml-org/llama.cpp/releases/latest --jq '.assets[].browser_download_url' | grep -E 'bin-ubuntu-x64\.(zip|tar\.gz)$' | head -1)
+          echo "$url"; mkdir -p /tmp/llama && cd /tmp/llama && curl -sSL -o a "$url" && (tar xf a || unzip -q a)
+          base=https://huggingface.co/Qwen/Qwen3-VL-${{ inputs.model }}-Instruct-GGUF/resolve/main
+          curl -sSL --retry 5 -o /tmp/m.gguf $base/$M-Q4_K_M.gguf & curl -sSL --retry 5 -o /tmp/p.gguf $base/mmproj-$M-Q8_0.gguf & wait
+          srv=$(find /tmp/llama -name llama-server -type f | head -1)
+          LD_LIBRARY_PATH=$(dirname $srv) nohup $srv -m /tmp/m.gguf --mmproj /tmp/p.gguf -c 8192 -t 4 -np 1 --port 8080 > /tmp/srv.log 2>&1 &
+          for i in $(seq 90); do curl -sf http://127.0.0.1:8080/health && break; sleep 2; done || (tail -50 /tmp/srv.log; exit 1)
+      - name: Read the pages
+        run: python scripts/vision_model.py --shard ${{ matrix.shard }} --shards ${{ inputs.shards }} ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }} --sroie /tmp/sroie/data --cord /tmp/cord --out out
+      - if: failure()
+        run: tail -60 /tmp/srv.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "vision-${{ matrix.shard }}", path: out, if-no-files-found: ignore}
+  save:
+    needs: read
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "vision-*", path: /tmp/v, merge-multiple: true}
+      - run: |
+          mkdir -p results/vision_${{ inputs.model }}
+          cp /tmp/v/*.json results/vision_${{ inputs.model }}/
+          git config user.name "Aditya Khetarpal"; git config user.email "80028073+AdityaKhetarpal@users.noreply.github.com"
+          git add results; git commit -qm "Add vision model answers (${{ inputs.model }})" || exit 0
+          git pull -q --rebase && git push -q

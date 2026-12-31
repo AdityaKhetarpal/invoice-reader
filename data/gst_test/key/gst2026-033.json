@@ -1,0 +1,44 @@
+{
+ "supplier": "Monsoona Enterprises Pvt Ltd",
+ "supplier_gstin": "07JMHZL1370C1ZM",
+ "buyer": "Lotusfield Traders LLP",
+ "buyer_gstin": "07QHBZB5003A4ZD",
+ "invoice_no": "INV-0973",
+ "date": "2026-04-04",
+ "items": [
+  {
+   "name": "Ball Pen Blue (Box of 50)",
+   "hsn": "9608",
+   "gst": 18,
+   "qty": 12,
+   "rate": "394.25",
+   "amount": "4731.00"
+  },
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 10,
+   "rate": "1090.50",
+   "amount": "10905.00"
+  },
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 12,
+   "rate": "1344.75",
+   "amount": "16137.00"
+  }
+ ],
+ "taxable": "31773.00",
+ "cgst": "2859.57",
+ "sgst": "2859.57",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "37492.14",
+ "planted": null,
+ "layout": 3,
+ "scan": "poor",
+ "synthetic": true
+}

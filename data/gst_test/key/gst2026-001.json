@@ -1,0 +1,28 @@
+{
+ "supplier": "Jasminor Packaging Pvt Ltd",
+ "supplier_gstin": "36WTNZP2333P4ZT",
+ "buyer": "Suryodha Packaging",
+ "buyer_gstin": "36VPWZR4112R7ZN",
+ "invoice_no": "00562",
+ "date": "2026-12-13",
+ "items": [
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 4,
+   "rate": "276.00",
+   "amount": "1104.00"
+  }
+ ],
+ "taxable": "1104.00",
+ "cgst": "99.36",
+ "sgst": "99.36",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "1302.72",
+ "planted": null,
+ "layout": 1,
+ "scan": "poor",
+ "synthetic": true
+}

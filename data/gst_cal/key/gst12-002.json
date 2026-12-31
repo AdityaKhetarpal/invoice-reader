@@ -1,0 +1,28 @@
+{
+ "supplier": "Neelgagan Hardware Pvt Ltd",
+ "supplier_gstin": "33HTDZL8954Q3Z4",
+ "buyer": "Neelgagan Stationers & Co",
+ "buyer_gstin": "33UDHZZ8638Q8Z4",
+ "invoice_no": "SB00643",
+ "date": "2026-09-29",
+ "items": [
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 6,
+   "rate": "4270.75",
+   "amount": "25624.50"
+  }
+ ],
+ "taxable": "25624.50",
+ "cgst": "2306.21",
+ "sgst": "2306.21",
+ "igst": "0",
+ "round_off": "0.08",
+ "total": "30237.00",
+ "planted": null,
+ "layout": 2,
+ "scan": "poor",
+ "synthetic": true
+}

@@ -1,0 +1,52 @@
+{
+ "supplier": "Monsoona Industries & Co",
+ "supplier_gstin": "08YJQZO1106P8ZB",
+ "buyer": "Bluebanyan Hardware LLP",
+ "buyer_gstin": "07NUIZB3274E1Z0",
+ "invoice_no": "INV-0581",
+ "date": "2026-05-15",
+ "items": [
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 10,
+   "rate": "440.25",
+   "amount": "4402.50"
+  },
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 12,
+   "rate": "3187.25",
+   "amount": "38247.00"
+  },
+  {
+   "name": "Steel Water Bottle 1L",
+   "hsn": "7323",
+   "gst": 18,
+   "qty": 50,
+   "rate": "472.75",
+   "amount": "23637.50"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 12,
+   "rate": "171.75",
+   "amount": "2061.00"
+  }
+ ],
+ "taxable": "68348.00",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "12302.64",
+ "round_off": "0.36",
+ "total": "80651.00",
+ "planted": null,
+ "layout": 8,
+ "scan": "poor",
+ "synthetic": true
+}

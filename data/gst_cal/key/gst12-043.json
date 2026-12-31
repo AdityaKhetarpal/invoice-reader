@@ -1,0 +1,44 @@
+{
+ "supplier": "Sandalwick Technologies",
+ "supplier_gstin": "07LASZW0184Q9ZK",
+ "buyer": "Neelgagan Industries Pvt Ltd",
+ "buyer_gstin": "07JSYZF6589S4ZC",
+ "invoice_no": "INV-0051",
+ "date": "2026-04-30",
+ "items": [
+  {
+   "name": "Copper Wire 1.5 sq mm",
+   "hsn": "8544",
+   "gst": 18,
+   "qty": 10,
+   "rate": "928.50",
+   "amount": "9285.00"
+  },
+  {
+   "name": "Assam Tea 1 kg",
+   "hsn": "0902",
+   "gst": 5,
+   "qty": 10,
+   "rate": "426.75",
+   "amount": "4267.50"
+  },
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 20,
+   "rate": "2576.50",
+   "amount": "51530.00"
+  }
+ ],
+ "taxable": "65082.50",
+ "cgst": "2230.59",
+ "sgst": "2230.59",
+ "igst": "0",
+ "round_off": "0.32",
+ "total": "69544.00",
+ "planted": null,
+ "layout": 1,
+ "scan": "scan",
+ "synthetic": true
+}

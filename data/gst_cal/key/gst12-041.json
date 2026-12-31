@@ -1,0 +1,44 @@
+{
+ "supplier": "Jasminor Traders Pvt Ltd",
+ "supplier_gstin": "29KUEZQ2982M6ZV",
+ "buyer": "Jasminor Electricals Private Limited",
+ "buyer_gstin": "29PKCZX1735R9Z3",
+ "invoice_no": "00367",
+ "date": "2026-04-11",
+ "items": [
+  {
+   "name": "Packing Tape 48 mm",
+   "hsn": "3919",
+   "gst": 18,
+   "qty": 5,
+   "rate": "55.25",
+   "amount": "276.25"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 2,
+   "rate": "147.25",
+   "amount": "294.50"
+  },
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 2,
+   "rate": "840.00",
+   "amount": "1680.00"
+  }
+ ],
+ "taxable": "2250.75",
+ "cgst": "202.57",
+ "sgst": "202.57",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "2655.89",
+ "planted": null,
+ "layout": 5,
+ "scan": "poor",
+ "synthetic": true
+}

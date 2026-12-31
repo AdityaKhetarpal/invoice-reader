@@ -1,0 +1,44 @@
+{
+ "supplier": "Bluebanyan Traders",
+ "supplier_gstin": "07NSCZM3260S9Z4",
+ "buyer": "Peacockhill Stationers",
+ "buyer_gstin": "07SFAZW2546A1ZO",
+ "invoice_no": "INV-0933",
+ "date": "2026-10-30",
+ "items": [
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 4,
+   "rate": "196.25",
+   "amount": "785.00"
+  },
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 10,
+   "rate": "510.00",
+   "amount": "5100.00"
+  },
+  {
+   "name": "Corrugated Box 12x10x8",
+   "hsn": "4819",
+   "gst": 18,
+   "qty": 12,
+   "rate": "36.00",
+   "amount": "432.00"
+  }
+ ],
+ "taxable": "6317.00",
+ "cgst": "237.03",
+ "sgst": "237.03",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "6791.06",
+ "planted": null,
+ "layout": 3,
+ "scan": "clean",
+ "synthetic": true
+}

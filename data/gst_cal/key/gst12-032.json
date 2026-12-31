@@ -1,0 +1,44 @@
+{
+ "supplier": "Silverneem Enterprises LLP",
+ "supplier_gstin": "27UGYZP2176L3ZA",
+ "buyer": "Amberleaf Packaging",
+ "buyer_gstin": "36WZQZT4185T2ZQ",
+ "invoice_no": "GST/26-27/0989",
+ "date": "2026-10-14",
+ "items": [
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 12,
+   "rate": "763.25",
+   "amount": "9159.00"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 5,
+   "rate": "7000.00",
+   "amount": "35000.00"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 3,
+   "rate": "127.00",
+   "amount": "381.00"
+  }
+ ],
+ "taxable": "44540.00",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "6826.53",
+ "round_off": "0.47",
+ "total": "51367.00",
+ "planted": null,
+ "layout": 2,
+ "scan": "scan",
+ "synthetic": true
+}

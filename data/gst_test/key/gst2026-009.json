@@ -1,0 +1,44 @@
+{
+ "supplier": "Neelgagan Technologies",
+ "supplier_gstin": "07NLZZY8804F9Z2",
+ "buyer": "Neelgagan Industries & Co",
+ "buyer_gstin": "32REFZA1911Q1ZR",
+ "invoice_no": "00066",
+ "date": "2026-10-06",
+ "items": [
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 12,
+   "rate": "2084.75",
+   "amount": "25017.00"
+  },
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 6,
+   "rate": "517.00",
+   "amount": "3102.00"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 8,
+   "rate": "306.50",
+   "amount": "2452.00"
+  }
+ ],
+ "taxable": "30571.00",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "2250.57",
+ "round_off": "0.00",
+ "total": "32821.57",
+ "planted": null,
+ "layout": 9,
+ "scan": "scan",
+ "synthetic": true
+}

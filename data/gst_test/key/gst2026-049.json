@@ -1,0 +1,36 @@
+{
+ "supplier": "Jasminor Supplies LLP",
+ "supplier_gstin": "09OCPZI5150Y2ZH",
+ "buyer": "Bluebanyan Supplies & Co",
+ "buyer_gstin": "09DDKZS3411P9Z4",
+ "invoice_no": "SB00194",
+ "date": "2026-10-24",
+ "items": [
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 8,
+   "rate": "225.75",
+   "amount": "1806.00"
+  },
+  {
+   "name": "Copper Wire 1.5 sq mm",
+   "hsn": "8544",
+   "gst": 18,
+   "qty": 20,
+   "rate": "1337.75",
+   "amount": "26755.00"
+  }
+ ],
+ "taxable": "28561.00",
+ "cgst": "2516.31",
+ "sgst": "2516.31",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "33593.62",
+ "planted": null,
+ "layout": 9,
+ "scan": "scan",
+ "synthetic": true
+}

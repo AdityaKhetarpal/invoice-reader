@@ -1,0 +1,60 @@
+{
+ "supplier": "Lotusfield Packaging",
+ "supplier_gstin": "19EPAZL8572W7ZU",
+ "buyer": "Amberleaf Packaging LLP",
+ "buyer_gstin": "29CJLZR4342E2ZC",
+ "invoice_no": "INV-0547",
+ "date": "2026-07-21",
+ "items": [
+  {
+   "name": "Ceiling Fan 1200 mm",
+   "hsn": "8414",
+   "gst": 18,
+   "qty": 4,
+   "rate": "1967.25",
+   "amount": "7869.00"
+  },
+  {
+   "name": "Corrugated Box 12x10x8",
+   "hsn": "4819",
+   "gst": 18,
+   "qty": 6,
+   "rate": "32.50",
+   "amount": "195.00"
+  },
+  {
+   "name": "Hand Towel Set of 6",
+   "hsn": "6302",
+   "gst": 5,
+   "qty": 25,
+   "rate": "474.25",
+   "amount": "11856.25"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 12,
+   "rate": "6683.50",
+   "amount": "80202.00"
+  },
+  {
+   "name": "Packing Tape 48 mm",
+   "hsn": "3919",
+   "gst": 18,
+   "qty": 25,
+   "rate": "65.00",
+   "amount": "1625.00"
+  }
+ ],
+ "taxable": "101747.25",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "16773.19",
+ "round_off": "-0.44",
+ "total": "118520.00",
+ "planted": null,
+ "layout": 8,
+ "scan": "scan",
+ "synthetic": true
+}

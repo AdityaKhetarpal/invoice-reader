@@ -1,0 +1,36 @@
+{
+ "supplier": "Bluebanyan Electricals LLP",
+ "supplier_gstin": "32EIRZW5843E8Z0",
+ "buyer": "Lotusfield Industries Pvt Ltd",
+ "buyer_gstin": "32YFVZE6781U8ZX",
+ "invoice_no": "26-27/981",
+ "date": "2026-04-15",
+ "items": [
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 25,
+   "rate": "1036.50",
+   "amount": "25912.50"
+  },
+  {
+   "name": "Sunflower Oil 15L Tin",
+   "hsn": "1512",
+   "gst": 5,
+   "qty": 1,
+   "rate": "2382.50",
+   "amount": "2382.50"
+  }
+ ],
+ "taxable": "28295.00",
+ "cgst": "1062.07",
+ "sgst": "707.38",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "29709.76",
+ "planted": "tax",
+ "layout": 4,
+ "scan": "poor",
+ "synthetic": true
+}

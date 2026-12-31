@@ -1,0 +1,68 @@
+{
+ "supplier": "Starfern Technologies Pvt Ltd",
+ "supplier_gstin": "24PLGZO4445M3ZR",
+ "buyer": "Brightpeak Technologies",
+ "buyer_gstin": "24YWOZF9564W3ZZ",
+ "invoice_no": "00317",
+ "date": "2026-05-25",
+ "items": [
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 2,
+   "rate": "1248.75",
+   "amount": "2497.50"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 25,
+   "rate": "4555.50",
+   "amount": "113887.50"
+  },
+  {
+   "name": "Corrugated Box 12x10x8",
+   "hsn": "4819",
+   "gst": 18,
+   "qty": 12,
+   "rate": "23.75",
+   "amount": "285.00"
+  },
+  {
+   "name": "Sunflower Oil 15L Tin",
+   "hsn": "1512",
+   "gst": 5,
+   "qty": 12,
+   "rate": "2028.75",
+   "amount": "24345.00"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 6,
+   "rate": "384.50",
+   "amount": "2307.00"
+  },
+  {
+   "name": "Copper Wire 1.5 sq mm",
+   "hsn": "8544",
+   "gst": 18,
+   "qty": 8,
+   "rate": "908.50",
+   "amount": "7268.00"
+  }
+ ],
+ "taxable": "150590.00",
+ "cgst": "11970.68",
+ "sgst": "11970.68",
+ "igst": "0",
+ "round_off": "-0.36",
+ "total": "173531.00",
+ "planted": "total",
+ "layout": 0,
+ "scan": "scan",
+ "synthetic": true
+}

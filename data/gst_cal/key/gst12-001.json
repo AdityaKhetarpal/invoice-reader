@@ -1,0 +1,44 @@
+{
+ "supplier": "Sandalwick Traders Private Limited",
+ "supplier_gstin": "08AHVZN0712M4Z8",
+ "buyer": "Mangrovia Enterprises Private Limited",
+ "buyer_gstin": "08HFCZW4485B7ZD",
+ "invoice_no": "00511",
+ "date": "2026-09-24",
+ "items": [
+  {
+   "name": "Packing Tape 48 mm",
+   "hsn": "3919",
+   "gst": 18,
+   "qty": 12,
+   "rate": "64.50",
+   "amount": "774.00"
+  },
+  {
+   "name": "Ceiling Fan 1200 mm",
+   "hsn": "8414",
+   "gst": 18,
+   "qty": 12,
+   "rate": "1567.25",
+   "amount": "18807.00"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 1,
+   "rate": "405.00",
+   "amount": "405.00"
+  }
+ ],
+ "taxable": "19986.00",
+ "cgst": "1798.74",
+ "sgst": "1798.74",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "23583.48",
+ "planted": null,
+ "layout": 1,
+ "scan": "scan",
+ "synthetic": true
+}

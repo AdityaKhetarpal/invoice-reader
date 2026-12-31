@@ -1,0 +1,60 @@
+{
+ "supplier": "Greenghat Supplies Pvt Ltd",
+ "supplier_gstin": "09IOLZI6622B3Z9",
+ "buyer": "Tamarind Enterprises LLP",
+ "buyer_gstin": "36RSYZI8433X5Z2",
+ "invoice_no": "GST/26-27/0620",
+ "date": "2026-07-09",
+ "items": [
+  {
+   "name": "Packing Tape 48 mm",
+   "hsn": "3919",
+   "gst": 18,
+   "qty": 20,
+   "rate": "35.00",
+   "amount": "700.00"
+  },
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 4,
+   "rate": "1650.50",
+   "amount": "6602.00"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 6,
+   "rate": "182.75",
+   "amount": "1096.50"
+  },
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 50,
+   "rate": "193.50",
+   "amount": "9675.00"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 2,
+   "rate": "367.25",
+   "amount": "734.50"
+  }
+ ],
+ "taxable": "18808.00",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "1946.68",
+ "round_off": "0.32",
+ "total": "20755.00",
+ "planted": null,
+ "layout": 5,
+ "scan": "clean",
+ "synthetic": true
+}

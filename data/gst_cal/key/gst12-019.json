@@ -1,0 +1,44 @@
+{
+ "supplier": "Copperkite Packaging",
+ "supplier_gstin": "09HTWZN7157F3Z4",
+ "buyer": "Peacockhill Hardware",
+ "buyer_gstin": "29KVFZO2878A9ZD",
+ "invoice_no": "INV-0896",
+ "date": "2026-08-05",
+ "items": [
+  {
+   "name": "School Notebook 200 pg",
+   "hsn": "4820",
+   "gst": 12,
+   "qty": 20,
+   "rate": "36.50",
+   "amount": "730.00"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 4,
+   "rate": "4000.75",
+   "amount": "16003.00"
+  },
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 3,
+   "rate": "1040.25",
+   "amount": "3120.75"
+  }
+ ],
+ "taxable": "19853.75",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "3529.88",
+ "round_off": "0.37",
+ "total": "23384.00",
+ "planted": null,
+ "layout": 1,
+ "scan": "scan",
+ "synthetic": true
+}

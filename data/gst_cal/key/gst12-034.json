@@ -1,0 +1,36 @@
+{
+ "supplier": "Greenghat Foods LLP",
+ "supplier_gstin": "32BTAZG3541I7ZF",
+ "buyer": "Tamarind Hardware",
+ "buyer_gstin": "24ITRZB2883A1Z5",
+ "invoice_no": "26-27/313",
+ "date": "2026-12-04",
+ "items": [
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 2,
+   "rate": "221.75",
+   "amount": "443.50"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 12,
+   "rate": "3347.00",
+   "amount": "40164.00"
+  }
+ ],
+ "taxable": "40607.50",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "7282.74",
+ "round_off": "0.00",
+ "total": "47890.24",
+ "planted": null,
+ "layout": 4,
+ "scan": "scan",
+ "synthetic": true
+}

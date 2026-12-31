@@ -1,0 +1,68 @@
+{
+ "supplier": "Peacockhill Foods Private Limited",
+ "supplier_gstin": "08UCXZK1469R9Z4",
+ "buyer": "Tamarind Electricals",
+ "buyer_gstin": "08EUWZW9460J1ZP",
+ "invoice_no": "00373",
+ "date": "2026-11-23",
+ "items": [
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 5,
+   "rate": "260.00",
+   "amount": "1300.00"
+  },
+  {
+   "name": "Wall Paint White 10L",
+   "hsn": "3209",
+   "gst": 18,
+   "qty": 10,
+   "rate": "1447.00",
+   "amount": "14470.00"
+  },
+  {
+   "name": "Corrugated Box 12x10x8",
+   "hsn": "4819",
+   "gst": 18,
+   "qty": 25,
+   "rate": "33.50",
+   "amount": "837.50"
+  },
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 25,
+   "rate": "260.25",
+   "amount": "6506.25"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 4,
+   "rate": "120.75",
+   "amount": "483.00"
+  },
+  {
+   "name": "Ball Pen Blue (Box of 50)",
+   "hsn": "9608",
+   "gst": 18,
+   "qty": 5,
+   "rate": "328.00",
+   "amount": "1640.00"
+  }
+ ],
+ "taxable": "25236.75",
+ "cgst": "2076.12",
+ "sgst": "2076.12",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "29388.99",
+ "planted": null,
+ "layout": 0,
+ "scan": "scan",
+ "synthetic": true
+}

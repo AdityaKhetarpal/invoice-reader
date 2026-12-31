@@ -1,0 +1,28 @@
+{
+ "supplier": "Sandalwick Technologies",
+ "supplier_gstin": "27HHHZX9149O5ZB",
+ "buyer": "Mangrovia Agencies",
+ "buyer_gstin": "27XISZV9539Q2ZG",
+ "invoice_no": "SB00399",
+ "date": "2026-09-22",
+ "items": [
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 3,
+   "rate": "2872.25",
+   "amount": "8616.75"
+  }
+ ],
+ "taxable": "8616.75",
+ "cgst": "775.51",
+ "sgst": "775.51",
+ "igst": "0",
+ "round_off": "0.23",
+ "total": "10168.00",
+ "planted": null,
+ "layout": 1,
+ "scan": "clean",
+ "synthetic": true
+}

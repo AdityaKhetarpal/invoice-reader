@@ -1,0 +1,60 @@
+{
+ "supplier": "Sandalwick Enterprises LLP",
+ "supplier_gstin": "29MDDZH1613X2Z2",
+ "buyer": "Redchilli Stationers",
+ "buyer_gstin": "29ABPZY2215I8ZD",
+ "invoice_no": "00641",
+ "date": "2026-04-27",
+ "items": [
+  {
+   "name": "Hand Towel Set of 6",
+   "hsn": "6302",
+   "gst": 5,
+   "qty": 5,
+   "rate": "511.25",
+   "amount": "2556.25"
+  },
+  {
+   "name": "Assam Tea 1 kg",
+   "hsn": "0902",
+   "gst": 5,
+   "qty": 8,
+   "rate": "406.50",
+   "amount": "3252.00"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 3,
+   "rate": "482.25",
+   "amount": "1446.75"
+  },
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 1,
+   "rate": "1929.50",
+   "amount": "1929.50"
+  },
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 2,
+   "rate": "549.00",
+   "amount": "1098.00"
+  }
+ ],
+ "taxable": "10282.50",
+ "cgst": "422.47",
+ "sgst": "422.47",
+ "igst": "0",
+ "round_off": "-0.44",
+ "total": "11127.00",
+ "planted": null,
+ "layout": 2,
+ "scan": "clean",
+ "synthetic": true
+}

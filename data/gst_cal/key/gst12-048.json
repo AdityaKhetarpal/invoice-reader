@@ -1,0 +1,68 @@
+{
+ "supplier": "Peacockhill Stationers Pvt Ltd",
+ "supplier_gstin": "32ISMZR9529J5Z7",
+ "buyer": "Tamarind Stationers Pvt Ltd",
+ "buyer_gstin": "24UJWZO1043J9ZM",
+ "invoice_no": "GST/26-27/0596",
+ "date": "2026-12-17",
+ "items": [
+  {
+   "name": "Packing Tape 48 mm",
+   "hsn": "3919",
+   "gst": 18,
+   "qty": 3,
+   "rate": "51.50",
+   "amount": "154.50"
+  },
+  {
+   "name": "Ball Pen Blue (Box of 50)",
+   "hsn": "9608",
+   "gst": 18,
+   "qty": 2,
+   "rate": "201.25",
+   "amount": "402.50"
+  },
+  {
+   "name": "School Notebook 200 pg",
+   "hsn": "4820",
+   "gst": 12,
+   "qty": 50,
+   "rate": "54.75",
+   "amount": "2737.50"
+  },
+  {
+   "name": "Sunflower Oil 15L Tin",
+   "hsn": "1512",
+   "gst": 5,
+   "qty": 5,
+   "rate": "2325.75",
+   "amount": "11628.75"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 12,
+   "rate": "135.00",
+   "amount": "1620.00"
+  },
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 3,
+   "rate": "2992.75",
+   "amount": "8978.25"
+  }
+ ],
+ "taxable": "25521.50",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "1750.71",
+ "round_off": "-0.21",
+ "total": "27272.00",
+ "planted": null,
+ "layout": 0,
+ "scan": "poor",
+ "synthetic": true
+}

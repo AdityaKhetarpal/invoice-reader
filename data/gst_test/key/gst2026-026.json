@@ -1,0 +1,52 @@
+{
+ "supplier": "Peacockhill Technologies Private Limited",
+ "supplier_gstin": "19ODVZT8790Q1ZU",
+ "buyer": "Tamarind Industries Pvt Ltd",
+ "buyer_gstin": "19NHDZW1094D2Z9",
+ "invoice_no": "26-27/896",
+ "date": "2026-10-16",
+ "items": [
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 50,
+   "rate": "150.75",
+   "amount": "7537.50"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 1,
+   "rate": "4489.50",
+   "amount": "4489.50"
+  },
+  {
+   "name": "Assam Tea 1 kg",
+   "hsn": "0902",
+   "gst": 5,
+   "qty": 4,
+   "rate": "309.50",
+   "amount": "1238.00"
+  },
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 2,
+   "rate": "614.25",
+   "amount": "1228.50"
+  }
+ ],
+ "taxable": "14493.50",
+ "cgst": "1223.95",
+ "sgst": "1223.95",
+ "igst": "0",
+ "round_off": "-0.40",
+ "total": "16941.00",
+ "planted": null,
+ "layout": 6,
+ "scan": "poor",
+ "synthetic": true
+}

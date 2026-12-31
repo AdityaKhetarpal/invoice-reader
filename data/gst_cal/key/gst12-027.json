@@ -1,0 +1,44 @@
+{
+ "supplier": "Monsoona Traders Pvt Ltd",
+ "supplier_gstin": "19NLWZV9520S5ZH",
+ "buyer": "Suryodha Hardware LLP",
+ "buyer_gstin": "19IXTZQ7610U9Z3",
+ "invoice_no": "INV-0514",
+ "date": "2026-11-03",
+ "items": [
+  {
+   "name": "Corrugated Box 12x10x8",
+   "hsn": "4819",
+   "gst": 18,
+   "qty": 3,
+   "rate": "18.25",
+   "amount": "54.75"
+  },
+  {
+   "name": "Copper Wire 1.5 sq mm",
+   "hsn": "8544",
+   "gst": 18,
+   "qty": 6,
+   "rate": "1002.25",
+   "amount": "6013.50"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 12,
+   "rate": "3366.25",
+   "amount": "40395.00"
+  }
+ ],
+ "taxable": "46463.25",
+ "cgst": "4181.69",
+ "sgst": "4181.69",
+ "igst": "0",
+ "round_off": "0.37",
+ "total": "54827.00",
+ "planted": null,
+ "layout": 3,
+ "scan": "clean",
+ "synthetic": true
+}

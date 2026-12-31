@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+data/sroie/
+data/cord/
+data/gst_train/
+*.egg-info/
+models/*.tmp
+node_modules/

@@ -1,0 +1,44 @@
+{
+ "supplier": "Tamarind Industries Pvt Ltd",
+ "supplier_gstin": "36CVZZJ6394V5Z5",
+ "buyer": "Redchilli Industries Private Limited",
+ "buyer_gstin": "36NSKZF4245N7ZB",
+ "invoice_no": "INV-0146",
+ "date": "2026-04-26",
+ "items": [
+  {
+   "name": "Steel Water Bottle 1L",
+   "hsn": "7323",
+   "gst": 18,
+   "qty": 50,
+   "rate": "468.25",
+   "amount": "23412.50"
+  },
+  {
+   "name": "Corrugated Box 12x10x8",
+   "hsn": "4819",
+   "gst": 18,
+   "qty": 12,
+   "rate": "39.00",
+   "amount": "468.00"
+  },
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 25,
+   "rate": "2341.00",
+   "amount": "58525.00"
+  }
+ ],
+ "taxable": "82405.50",
+ "cgst": "7416.50",
+ "sgst": "7416.50",
+ "igst": "0",
+ "round_off": "0.50",
+ "total": "97239.00",
+ "planted": null,
+ "layout": 4,
+ "scan": "scan",
+ "synthetic": true
+}

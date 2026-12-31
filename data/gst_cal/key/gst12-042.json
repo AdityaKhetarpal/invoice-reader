@@ -1,0 +1,36 @@
+{
+ "supplier": "Tamarind Textiles",
+ "supplier_gstin": "24KNFZH4084Z6Z4",
+ "buyer": "Bluebanyan Packaging Pvt Ltd",
+ "buyer_gstin": "08TLVZN2666T4ZL",
+ "invoice_no": "INV-0173",
+ "date": "2026-05-24",
+ "items": [
+  {
+   "name": "Assam Tea 1 kg",
+   "hsn": "0902",
+   "gst": 5,
+   "qty": 2,
+   "rate": "317.00",
+   "amount": "734.00"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 4,
+   "rate": "155.00",
+   "amount": "620.00"
+  }
+ ],
+ "taxable": "1254.00",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "143.30",
+ "round_off": "-0.30",
+ "total": "1397.00",
+ "planted": "item",
+ "layout": 0,
+ "scan": "poor",
+ "synthetic": true
+}

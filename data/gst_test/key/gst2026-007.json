@@ -1,0 +1,44 @@
+{
+ "supplier": "Vindhyan Industries LLP",
+ "supplier_gstin": "07RAVZW8869V9ZD",
+ "buyer": "Monsoona Electricals LLP",
+ "buyer_gstin": "07HAAZI8866P7Z3",
+ "invoice_no": "00982",
+ "date": "2026-09-09",
+ "items": [
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 6,
+   "rate": "286.25",
+   "amount": "1717.50"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 8,
+   "rate": "181.50",
+   "amount": "1452.00"
+  },
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 4,
+   "rate": "1245.00",
+   "amount": "4980.00"
+  }
+ ],
+ "taxable": "8149.50",
+ "cgst": "358.23",
+ "sgst": "358.23",
+ "igst": "0",
+ "round_off": "0.04",
+ "total": "8776.00",
+ "planted": "total",
+ "layout": 7,
+ "scan": "scan",
+ "synthetic": true
+}

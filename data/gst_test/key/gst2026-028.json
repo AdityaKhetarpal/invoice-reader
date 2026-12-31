@@ -1,0 +1,36 @@
+{
+ "supplier": "Brightpeak Industries LLP",
+ "supplier_gstin": "24GRIZV1960M5ZF",
+ "buyer": "Starfern Packaging",
+ "buyer_gstin": "24LGGZY2916L8ZX",
+ "invoice_no": "INV-0932",
+ "date": "2026-06-09",
+ "items": [
+  {
+   "name": "Hand Towel Set of 6",
+   "hsn": "6302",
+   "gst": 5,
+   "qty": 50,
+   "rate": "355.25",
+   "amount": "17762.50"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 10,
+   "rate": "141.25",
+   "amount": "1412.50"
+  }
+ ],
+ "taxable": "19175.00",
+ "cgst": "571.19",
+ "sgst": "571.19",
+ "igst": "0",
+ "round_off": "-0.38",
+ "total": "20317.00",
+ "planted": null,
+ "layout": 8,
+ "scan": "poor",
+ "synthetic": true
+}

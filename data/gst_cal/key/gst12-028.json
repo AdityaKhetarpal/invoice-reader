@@ -1,0 +1,28 @@
+{
+ "supplier": "Silverneem Hardware & Co",
+ "supplier_gstin": "09NCMZU4519U6ZA",
+ "buyer": "Suryodha Electricals Pvt Ltd",
+ "buyer_gstin": "24RQPZD1303A6ZK",
+ "invoice_no": "SB00856",
+ "date": "2026-04-20",
+ "items": [
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 25,
+   "rate": "612.25",
+   "amount": "15306.25"
+  }
+ ],
+ "taxable": "15306.25",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "2755.13",
+ "round_off": "-0.38",
+ "total": "18061.00",
+ "planted": null,
+ "layout": 4,
+ "scan": "scan",
+ "synthetic": true
+}

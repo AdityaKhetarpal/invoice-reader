@@ -1,0 +1,52 @@
+{
+ "supplier": "Neelgagan Hardware & Co",
+ "supplier_gstin": "08IKRZV1463A4Z4",
+ "buyer": "Mangrovia Supplies Pvt Ltd",
+ "buyer_gstin": "08PDKZK8300L5Z8",
+ "invoice_no": "SB00650",
+ "date": "2026-06-16",
+ "items": [
+  {
+   "name": "School Notebook 200 pg",
+   "hsn": "4820",
+   "gst": 12,
+   "qty": 50,
+   "rate": "58.75",
+   "amount": "2937.50"
+  },
+  {
+   "name": "Ball Pen Blue (Box of 50)",
+   "hsn": "9608",
+   "gst": 18,
+   "qty": 2,
+   "rate": "411.00",
+   "amount": "822.00"
+  },
+  {
+   "name": "Hand Towel Set of 6",
+   "hsn": "6302",
+   "gst": 5,
+   "qty": 2,
+   "rate": "493.25",
+   "amount": "986.50"
+  },
+  {
+   "name": "Corrugated Box 12x10x8",
+   "hsn": "4819",
+   "gst": 18,
+   "qty": 2,
+   "rate": "23.00",
+   "amount": "46.00"
+  }
+ ],
+ "taxable": "4792.00",
+ "cgst": "279.03",
+ "sgst": "279.03",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "5350.06",
+ "planted": null,
+ "layout": 1,
+ "scan": "clean",
+ "synthetic": true
+}

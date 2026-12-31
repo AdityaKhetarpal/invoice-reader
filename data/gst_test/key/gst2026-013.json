@@ -1,0 +1,60 @@
+{
+ "supplier": "Redchilli Stationers & Co",
+ "supplier_gstin": "09LFCZR2856Y5Z8",
+ "buyer": "Jasminor Hardware",
+ "buyer_gstin": "09UDTZG0473O4ZP",
+ "invoice_no": "GST/26-27/0440",
+ "date": "2026-12-17",
+ "items": [
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 50,
+   "rate": "1119.25",
+   "amount": "55962.50"
+  },
+  {
+   "name": "Steel Water Bottle 1L",
+   "hsn": "7323",
+   "gst": 18,
+   "qty": 25,
+   "rate": "558.50",
+   "amount": "13962.50"
+  },
+  {
+   "name": "Ball Pen Blue (Box of 50)",
+   "hsn": "9608",
+   "gst": 18,
+   "qty": 12,
+   "rate": "302.75",
+   "amount": "3633.00"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 10,
+   "rate": "108.00",
+   "amount": "1080.00"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 12,
+   "rate": "136.75",
+   "amount": "1641.00"
+  }
+ ],
+ "taxable": "76279.00",
+ "cgst": "6865.11",
+ "sgst": "6865.11",
+ "igst": "0",
+ "round_off": "-0.22",
+ "total": "90009.00",
+ "planted": null,
+ "layout": 3,
+ "scan": "poor",
+ "synthetic": true
+}

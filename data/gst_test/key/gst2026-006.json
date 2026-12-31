@@ -1,0 +1,44 @@
+{
+ "supplier": "Starfern Stationers & Co",
+ "supplier_gstin": "24YOTZU0622M6Z3",
+ "buyer": "Mangrovia Supplies Private Limited",
+ "buyer_gstin": "24ONVZD6130Q5ZG",
+ "invoice_no": "SB00299",
+ "date": "2026-09-30",
+ "items": [
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 2,
+   "rate": "145.00",
+   "amount": "290.00"
+  },
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 1,
+   "rate": "259.25",
+   "amount": "259.25"
+  },
+  {
+   "name": "Ball Pen Blue (Box of 50)",
+   "hsn": "9608",
+   "gst": 18,
+   "qty": 2,
+   "rate": "198.00",
+   "amount": "396.00"
+  }
+ ],
+ "taxable": "945.25",
+ "cgst": "77.30",
+ "sgst": "77.30",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "1109.85",
+ "planted": "total",
+ "layout": 6,
+ "scan": "poor",
+ "synthetic": true
+}

@@ -1,0 +1,36 @@
+{
+ "supplier": "Bluebanyan Hardware Private Limited",
+ "supplier_gstin": "09DAUZT6865W3Z3",
+ "buyer": "Sandalwick Stationers",
+ "buyer_gstin": "07CNZZR9518N9ZU",
+ "invoice_no": "SB00406",
+ "date": "2026-04-18",
+ "items": [
+  {
+   "name": "School Notebook 200 pg",
+   "hsn": "4820",
+   "gst": 12,
+   "qty": 25,
+   "rate": "67.00",
+   "amount": "1675.00"
+  },
+  {
+   "name": "Wall Paint White 10L",
+   "hsn": "3209",
+   "gst": 18,
+   "qty": 50,
+   "rate": "2466.25",
+   "amount": "123312.50"
+  }
+ ],
+ "taxable": "124987.50",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "22397.25",
+ "round_off": "0.25",
+ "total": "147385.00",
+ "planted": null,
+ "layout": 3,
+ "scan": "scan",
+ "synthetic": true
+}

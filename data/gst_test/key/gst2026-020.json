@@ -1,0 +1,68 @@
+{
+ "supplier": "Kaveriya Agencies Private Limited",
+ "supplier_gstin": "32AUIZH1893M4ZP",
+ "buyer": "Tamarind Technologies Private Limited",
+ "buyer_gstin": "19VSFZJ8704A1ZT",
+ "invoice_no": "00943",
+ "date": "2026-06-29",
+ "items": [
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 1,
+   "rate": "1283.75",
+   "amount": "1283.75"
+  },
+  {
+   "name": "Packing Tape 48 mm",
+   "hsn": "3919",
+   "gst": 18,
+   "qty": 8,
+   "rate": "33.50",
+   "amount": "268.00"
+  },
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 50,
+   "rate": "2519.75",
+   "amount": "125987.50"
+  },
+  {
+   "name": "School Notebook 200 pg",
+   "hsn": "4820",
+   "gst": 12,
+   "qty": 25,
+   "rate": "58.75",
+   "amount": "1514.25"
+  },
+  {
+   "name": "Copper Wire 1.5 sq mm",
+   "hsn": "8544",
+   "gst": 18,
+   "qty": 25,
+   "rate": "2060.50",
+   "amount": "51512.50"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 6,
+   "rate": "135.50",
+   "amount": "813.00"
+  }
+ ],
+ "taxable": "181333.50",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "16006.64",
+ "round_off": "0.00",
+ "total": "197340.14",
+ "planted": "item",
+ "layout": 0,
+ "scan": "scan",
+ "synthetic": true
+}

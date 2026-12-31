@@ -1,0 +1,28 @@
+{
+ "supplier": "Silverneem Technologies Private Limited",
+ "supplier_gstin": "09DFEZZ3245G4ZF",
+ "buyer": "Sandalwick Technologies & Co",
+ "buyer_gstin": "29VSOZN5270O4ZK",
+ "invoice_no": "26-27/632",
+ "date": "2026-07-04",
+ "items": [
+  {
+   "name": "Packing Tape 48 mm",
+   "hsn": "3919",
+   "gst": 18,
+   "qty": 1,
+   "rate": "41.50",
+   "amount": "41.50"
+  }
+ ],
+ "taxable": "41.50",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "7.47",
+ "round_off": "0.03",
+ "total": "49.00",
+ "planted": null,
+ "layout": 4,
+ "scan": "scan",
+ "synthetic": true
+}

@@ -1,0 +1,44 @@
+{
+ "supplier": "Vindhyan Industries",
+ "supplier_gstin": "07TQFZC9588S3ZO",
+ "buyer": "Silverneem Electricals",
+ "buyer_gstin": "09IZXZU0021D5ZC",
+ "invoice_no": "INV-0679",
+ "date": "2026-04-22",
+ "items": [
+  {
+   "name": "Sunflower Oil 15L Tin",
+   "hsn": "1512",
+   "gst": 5,
+   "qty": 3,
+   "rate": "1812.00",
+   "amount": "5436.00"
+  },
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 25,
+   "rate": "3009.75",
+   "amount": "75243.75"
+  },
+  {
+   "name": "Copper Wire 1.5 sq mm",
+   "hsn": "8544",
+   "gst": 18,
+   "qty": 6,
+   "rate": "1829.00",
+   "amount": "10974.00"
+  }
+ ],
+ "taxable": "91653.75",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "6009.31",
+ "round_off": "0.00",
+ "total": "97663.06",
+ "planted": null,
+ "layout": 4,
+ "scan": "poor",
+ "synthetic": true
+}

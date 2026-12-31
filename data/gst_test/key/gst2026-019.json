@@ -1,0 +1,68 @@
+{
+ "supplier": "Starfern Hardware LLP",
+ "supplier_gstin": "07PBRZL3740R7ZQ",
+ "buyer": "Greenghat Enterprises LLP",
+ "buyer_gstin": "33BANZM9107C8Z3",
+ "invoice_no": "26-27/183",
+ "date": "2026-06-27",
+ "items": [
+  {
+   "name": "Ball Pen Blue (Box of 50)",
+   "hsn": "9608",
+   "gst": 18,
+   "qty": 4,
+   "rate": "153.50",
+   "amount": "614.00"
+  },
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 5,
+   "rate": "1012.50",
+   "amount": "5062.50"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 25,
+   "rate": "75.50",
+   "amount": "1887.50"
+  },
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 10,
+   "rate": "2031.00",
+   "amount": "20310.00"
+  },
+  {
+   "name": "Hand Towel Set of 6",
+   "hsn": "6302",
+   "gst": 5,
+   "qty": 2,
+   "rate": "519.75",
+   "amount": "1039.50"
+  },
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 3,
+   "rate": "1010.50",
+   "amount": "3031.50"
+  }
+ ],
+ "taxable": "31945.00",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "2580.57",
+ "round_off": "0.00",
+ "total": "34525.57",
+ "planted": null,
+ "layout": 9,
+ "scan": "scan",
+ "synthetic": true
+}

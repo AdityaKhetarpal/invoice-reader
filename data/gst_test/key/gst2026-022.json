@@ -1,0 +1,44 @@
+{
+ "supplier": "Tamarind Industries",
+ "supplier_gstin": "19VSEZO6146U8ZD",
+ "buyer": "Amberleaf Technologies & Co",
+ "buyer_gstin": "19XBZZT8418K9Z0",
+ "invoice_no": "00857",
+ "date": "2026-10-29",
+ "items": [
+  {
+   "name": "Ceiling Fan 1200 mm",
+   "hsn": "8414",
+   "gst": 18,
+   "qty": 3,
+   "rate": "2241.75",
+   "amount": "6725.25"
+  },
+  {
+   "name": "Wall Paint White 10L",
+   "hsn": "3209",
+   "gst": 18,
+   "qty": 5,
+   "rate": "1553.25",
+   "amount": "7766.25"
+  },
+  {
+   "name": "Corrugated Box 12x10x8",
+   "hsn": "4819",
+   "gst": 18,
+   "qty": 50,
+   "rate": "37.75",
+   "amount": "1887.50"
+  }
+ ],
+ "taxable": "16379.00",
+ "cgst": "1474.11",
+ "sgst": "1474.11",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "19327.22",
+ "planted": null,
+ "layout": 2,
+ "scan": "scan",
+ "synthetic": true
+}

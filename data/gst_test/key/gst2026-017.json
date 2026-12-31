@@ -1,0 +1,28 @@
+{
+ "supplier": "Monsoona Enterprises LLP",
+ "supplier_gstin": "32RIAZB1165Y9ZS",
+ "buyer": "Suryodha Agencies & Co",
+ "buyer_gstin": "36WEJZP3965K8ZI",
+ "invoice_no": "GST/26-27/0410",
+ "date": "2026-08-01",
+ "items": [
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 6,
+   "rate": "587.50",
+   "amount": "3525.00"
+  }
+ ],
+ "taxable": "3525.00",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "176.25",
+ "round_off": "-0.25",
+ "total": "3701.00",
+ "planted": null,
+ "layout": 7,
+ "scan": "scan",
+ "synthetic": true
+}

@@ -1,0 +1,60 @@
+{
+ "supplier": "Monsoona Textiles & Co",
+ "supplier_gstin": "07BMPZG5480S7ZD",
+ "buyer": "Mangrovia Foods LLP",
+ "buyer_gstin": "08XINZT5506Z1ZN",
+ "invoice_no": "00732",
+ "date": "2026-10-26",
+ "items": [
+  {
+   "name": "Corrugated Box 12x10x8",
+   "hsn": "4819",
+   "gst": 18,
+   "qty": 3,
+   "rate": "24.75",
+   "amount": "74.25"
+  },
+  {
+   "name": "Wall Paint White 10L",
+   "hsn": "3209",
+   "gst": 18,
+   "qty": 2,
+   "rate": "2006.00",
+   "amount": "4012.00"
+  },
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 4,
+   "rate": "2380.50",
+   "amount": "9522.00"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 12,
+   "rate": "280.75",
+   "amount": "3369.00"
+  },
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 10,
+   "rate": "459.50",
+   "amount": "4595.00"
+  }
+ ],
+ "taxable": "21572.25",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "3883.01",
+ "round_off": "-0.26",
+ "total": "25455.00",
+ "planted": null,
+ "layout": 1,
+ "scan": "scan",
+ "synthetic": true
+}

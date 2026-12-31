@@ -1,0 +1,52 @@
+{
+ "supplier": "Redchilli Industries LLP",
+ "supplier_gstin": "32IHNZI4909X4ZL",
+ "buyer": "Bluebanyan Hardware & Co",
+ "buyer_gstin": "32XNIZK4097X3ZQ",
+ "invoice_no": "26-27/051",
+ "date": "2026-11-24",
+ "items": [
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 20,
+   "rate": "699.50",
+   "amount": "13990.00"
+  },
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 6,
+   "rate": "453.50",
+   "amount": "2721.00"
+  },
+  {
+   "name": "Sunflower Oil 15L Tin",
+   "hsn": "1512",
+   "gst": 5,
+   "qty": 1,
+   "rate": "1901.75",
+   "amount": "1901.75"
+  },
+  {
+   "name": "Ball Pen Blue (Box of 50)",
+   "hsn": "9608",
+   "gst": 18,
+   "qty": 12,
+   "rate": "329.50",
+   "amount": "3954.00"
+  }
+ ],
+ "taxable": "22566.75",
+ "cgst": "998.04",
+ "sgst": "998.04",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "24562.83",
+ "planted": null,
+ "layout": 0,
+ "scan": "scan",
+ "synthetic": true
+}

@@ -1,0 +1,28 @@
+{
+ "supplier": "Peacockhill Agencies Pvt Ltd",
+ "supplier_gstin": "08KYPZL5033F3ZF",
+ "buyer": "Redchilli Supplies Private Limited",
+ "buyer_gstin": "19EIPZB7030Z6ZF",
+ "invoice_no": "00419",
+ "date": "2026-08-23",
+ "items": [
+  {
+   "name": "Copper Wire 1.5 sq mm",
+   "hsn": "8544",
+   "gst": 18,
+   "qty": 12,
+   "rate": "2068.00",
+   "amount": "24816.00"
+  }
+ ],
+ "taxable": "24816.00",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "4466.88",
+ "round_off": "0.00",
+ "total": "29282.88",
+ "planted": null,
+ "layout": 5,
+ "scan": "scan",
+ "synthetic": true
+}

@@ -1,0 +1,44 @@
+{
+ "supplier": "Sandalwick Hardware LLP",
+ "supplier_gstin": "24VBVZA0136D9ZU",
+ "buyer": "Brightpeak Foods & Co",
+ "buyer_gstin": "24RGCZO8780C9Z5",
+ "invoice_no": "GST/26-27/0813",
+ "date": "2026-08-30",
+ "items": [
+  {
+   "name": "Hand Towel Set of 6",
+   "hsn": "6302",
+   "gst": 5,
+   "qty": 8,
+   "rate": "547.25",
+   "amount": "4378.00"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 1,
+   "rate": "440.50",
+   "amount": "440.50"
+  },
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 12,
+   "rate": "212.00",
+   "amount": "2544.00"
+  }
+ ],
+ "taxable": "7362.50",
+ "cgst": "301.74",
+ "sgst": "301.74",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "7965.98",
+ "planted": null,
+ "layout": 3,
+ "scan": "clean",
+ "synthetic": true
+}

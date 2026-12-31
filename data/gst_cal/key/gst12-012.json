@@ -1,0 +1,28 @@
+{
+ "supplier": "Peacockhill Enterprises Pvt Ltd",
+ "supplier_gstin": "19BDZZE1049T3ZW",
+ "buyer": "Brightpeak Hardware Private Limited",
+ "buyer_gstin": "27FFRZL3659M1ZW",
+ "invoice_no": "GST/26-27/0290",
+ "date": "2026-11-21",
+ "items": [
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 25,
+   "rate": "752.00",
+   "amount": "18800.00"
+  }
+ ],
+ "taxable": "18800.00",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "3384.00",
+ "round_off": "0.00",
+ "total": "22184.00",
+ "planted": null,
+ "layout": 0,
+ "scan": "poor",
+ "synthetic": true
+}

@@ -1,0 +1,44 @@
+{
+ "supplier": "Jasminor Agencies Pvt Ltd",
+ "supplier_gstin": "32YREZI4364M1ZH",
+ "buyer": "Lotusfield Foods Pvt Ltd",
+ "buyer_gstin": "09TLMZY9152W1ZB",
+ "invoice_no": "26-27/001",
+ "date": "2026-05-06",
+ "items": [
+  {
+   "name": "Sunflower Oil 15L Tin",
+   "hsn": "1512",
+   "gst": 5,
+   "qty": 25,
+   "rate": "1990.00",
+   "amount": "49750.00"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 3,
+   "rate": "5042.75",
+   "amount": "15128.25"
+  },
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 10,
+   "rate": "251.25",
+   "amount": "2512.50"
+  }
+ ],
+ "taxable": "67390.75",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "5512.09",
+ "round_off": "0.16",
+ "total": "72893.00",
+ "planted": "total",
+ "layout": 2,
+ "scan": "scan",
+ "synthetic": true
+}

@@ -1,0 +1,44 @@
+{
+ "supplier": "Jasminor Supplies Private Limited",
+ "supplier_gstin": "29XHGZT5312A1ZC",
+ "buyer": "Starfern Technologies Private Limited",
+ "buyer_gstin": "29ZUWZD7528O3ZA",
+ "invoice_no": "00485",
+ "date": "2026-06-01",
+ "items": [
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 10,
+   "rate": "4902.75",
+   "amount": "49027.50"
+  },
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 10,
+   "rate": "509.50",
+   "amount": "5095.00"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 5,
+   "rate": "285.75",
+   "amount": "1428.75"
+  }
+ ],
+ "taxable": "55551.25",
+ "cgst": "5500.57",
+ "sgst": "4999.61",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "65550.47",
+ "planted": "tax",
+ "layout": 5,
+ "scan": "scan",
+ "synthetic": true
+}

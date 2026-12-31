@@ -1,0 +1,28 @@
+{
+ "supplier": "Amberleaf Traders Pvt Ltd",
+ "supplier_gstin": "19NMOZT0488T8ZJ",
+ "buyer": "Monsoona Traders LLP",
+ "buyer_gstin": "19LBGZM1711I9ZO",
+ "invoice_no": "00387",
+ "date": "2026-07-06",
+ "items": [
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 4,
+   "rate": "995.25",
+   "amount": "3981.00"
+  }
+ ],
+ "taxable": "3981.00",
+ "cgst": "99.53",
+ "sgst": "99.53",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "4180.06",
+ "planted": null,
+ "layout": 2,
+ "scan": "poor",
+ "synthetic": true
+}

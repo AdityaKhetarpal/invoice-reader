@@ -1,0 +1,44 @@
+{
+ "supplier": "Tamarind Foods Pvt Ltd",
+ "supplier_gstin": "27GUGZR0185A6ZY",
+ "buyer": "Marigold Traders & Co",
+ "buyer_gstin": "27DIPZQ6748V6ZX",
+ "invoice_no": "26-27/764",
+ "date": "2026-07-22",
+ "items": [
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 6,
+   "rate": "157.50",
+   "amount": "945.00"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 5,
+   "rate": "86.75",
+   "amount": "433.75"
+  },
+  {
+   "name": "School Notebook 200 pg",
+   "hsn": "4820",
+   "gst": 12,
+   "qty": 50,
+   "rate": "35.00",
+   "amount": "1750.00"
+  }
+ ],
+ "taxable": "3128.75",
+ "cgst": "229.09",
+ "sgst": "229.09",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "3586.93",
+ "planted": null,
+ "layout": 9,
+ "scan": "scan",
+ "synthetic": true
+}

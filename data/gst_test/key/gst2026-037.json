@@ -1,0 +1,52 @@
+{
+ "supplier": "Kaveriya Agencies",
+ "supplier_gstin": "24CUDZF4424H4ZD",
+ "buyer": "Peacockhill Enterprises",
+ "buyer_gstin": "08KRLZB9740R7Z0",
+ "invoice_no": "26-27/017",
+ "date": "2026-05-24",
+ "items": [
+  {
+   "name": "Ball Pen Blue (Box of 50)",
+   "hsn": "9608",
+   "gst": 18,
+   "qty": 2,
+   "rate": "176.75",
+   "amount": "353.50"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 50,
+   "rate": "160.00",
+   "amount": "8000.00"
+  },
+  {
+   "name": "Steel Water Bottle 1L",
+   "hsn": "7323",
+   "gst": 18,
+   "qty": 1,
+   "rate": "443.00",
+   "amount": "443.00"
+  },
+  {
+   "name": "Ceiling Fan 1200 mm",
+   "hsn": "8414",
+   "gst": 18,
+   "qty": 4,
+   "rate": "2673.00",
+   "amount": "10692.00"
+  }
+ ],
+ "taxable": "19488.50",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "3507.93",
+ "round_off": "-0.43",
+ "total": "22996.00",
+ "planted": null,
+ "layout": 7,
+ "scan": "clean",
+ "synthetic": true
+}

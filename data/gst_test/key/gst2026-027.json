@@ -1,0 +1,36 @@
+{
+ "supplier": "Sandalwick Textiles",
+ "supplier_gstin": "29UUEZZ0013J2ZC",
+ "buyer": "Brightpeak Foods LLP",
+ "buyer_gstin": "24IXOZQ2469G6Z6",
+ "invoice_no": "GST/26-27/0782",
+ "date": "2026-08-30",
+ "items": [
+  {
+   "name": "Sunflower Oil 15L Tin",
+   "hsn": "1512",
+   "gst": 5,
+   "qty": 50,
+   "rate": "1749.75",
+   "amount": "87487.50"
+  },
+  {
+   "name": "Assam Tea 1 kg",
+   "hsn": "0902",
+   "gst": 5,
+   "qty": 2,
+   "rate": "512.00",
+   "amount": "1024.00"
+  }
+ ],
+ "taxable": "88511.50",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "4425.58",
+ "round_off": "0.00",
+ "total": "92937.08",
+ "planted": null,
+ "layout": 7,
+ "scan": "scan",
+ "synthetic": true
+}

@@ -1,0 +1,28 @@
+{
+ "supplier": "Peacockhill Foods & Co",
+ "supplier_gstin": "29FYEZY0504H4ZJ",
+ "buyer": "Greenghat Industries & Co",
+ "buyer_gstin": "29CLTZZ0887R9ZK",
+ "invoice_no": "26-27/945",
+ "date": "2026-04-07",
+ "items": [
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 12,
+   "rate": "92.25",
+   "amount": "1107.00"
+  }
+ ],
+ "taxable": "1107.00",
+ "cgst": "110.59",
+ "sgst": "99.63",
+ "igst": "0",
+ "round_off": "-0.26",
+ "total": "1306.00",
+ "planted": "tax",
+ "layout": 3,
+ "scan": "clean",
+ "synthetic": true
+}

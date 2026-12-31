@@ -1,0 +1,68 @@
+{
+ "supplier": "Amberleaf Packaging & Co",
+ "supplier_gstin": "29KAJZS6456L8ZS",
+ "buyer": "Neelgagan Technologies",
+ "buyer_gstin": "29BKNZI3605H4ZE",
+ "invoice_no": "26-27/477",
+ "date": "2026-06-25",
+ "items": [
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 5,
+   "rate": "198.75",
+   "amount": "993.75"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 8,
+   "rate": "6085.50",
+   "amount": "48684.00"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 1,
+   "rate": "105.25",
+   "amount": "105.25"
+  },
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 50,
+   "rate": "2456.25",
+   "amount": "122812.50"
+  },
+  {
+   "name": "School Notebook 200 pg",
+   "hsn": "4820",
+   "gst": 12,
+   "qty": 2,
+   "rate": "46.25",
+   "amount": "92.50"
+  },
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 20,
+   "rate": "683.00",
+   "amount": "13660.00"
+  }
+ ],
+ "taxable": "186348.00",
+ "cgst": "8688.61",
+ "sgst": "7897.83",
+ "igst": "0",
+ "round_off": "0.34",
+ "total": "202144.00",
+ "planted": "tax",
+ "layout": 9,
+ "scan": "poor",
+ "synthetic": true
+}

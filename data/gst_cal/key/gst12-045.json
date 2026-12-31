@@ -1,0 +1,28 @@
+{
+ "supplier": "Bluebanyan Electricals LLP",
+ "supplier_gstin": "33GNBZI9951P7ZL",
+ "buyer": "Brightpeak Supplies Private Limited",
+ "buyer_gstin": "33QOSZL9257P2ZV",
+ "invoice_no": "INV-0205",
+ "date": "2026-05-31",
+ "items": [
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 6,
+   "rate": "2251.75",
+   "amount": "13510.50"
+  }
+ ],
+ "taxable": "13510.50",
+ "cgst": "337.76",
+ "sgst": "337.76",
+ "igst": "0",
+ "round_off": "-0.02",
+ "total": "14186.00",
+ "planted": null,
+ "layout": 3,
+ "scan": "clean",
+ "synthetic": true
+}

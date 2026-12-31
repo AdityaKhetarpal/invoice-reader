@@ -1,0 +1,44 @@
+{
+ "supplier": "Peacockhill Packaging",
+ "supplier_gstin": "33YXRZH4039K6ZU",
+ "buyer": "Greenghat Technologies",
+ "buyer_gstin": "33MKMZZ9430F7ZO",
+ "invoice_no": "GST/26-27/0301",
+ "date": "2026-09-27",
+ "items": [
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 5,
+   "rate": "725.25",
+   "amount": "3626.25"
+  },
+  {
+   "name": "LED Bulb 9W",
+   "hsn": "8539",
+   "gst": 18,
+   "qty": 10,
+   "rate": "151.75",
+   "amount": "1517.50"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 12,
+   "rate": "373.75",
+   "amount": "4485.00"
+  }
+ ],
+ "taxable": "9628.75",
+ "cgst": "866.59",
+ "sgst": "866.59",
+ "igst": "0",
+ "round_off": "0.07",
+ "total": "11362.00",
+ "planted": null,
+ "layout": 5,
+ "scan": "scan",
+ "synthetic": true
+}

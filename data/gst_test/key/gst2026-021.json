@@ -1,0 +1,36 @@
+{
+ "supplier": "Silverneem Textiles Pvt Ltd",
+ "supplier_gstin": "36MIOZY7274X5ZG",
+ "buyer": "Bluebanyan Textiles Private Limited",
+ "buyer_gstin": "36NPJZK2755D9ZT",
+ "invoice_no": "INV-0210",
+ "date": "2026-07-19",
+ "items": [
+  {
+   "name": "Assam Tea 1 kg",
+   "hsn": "0902",
+   "gst": 5,
+   "qty": 10,
+   "rate": "580.50",
+   "amount": "5805.00"
+  },
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 2,
+   "rate": "204.50",
+   "amount": "409.00"
+  }
+ ],
+ "taxable": "6214.00",
+ "cgst": "169.67",
+ "sgst": "169.67",
+ "igst": "0",
+ "round_off": "-0.34",
+ "total": "6553.00",
+ "planted": null,
+ "layout": 1,
+ "scan": "poor",
+ "synthetic": true
+}

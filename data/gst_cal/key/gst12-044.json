@@ -1,0 +1,44 @@
+{
+ "supplier": "Kaveriya Supplies LLP",
+ "supplier_gstin": "36PPZZA4804G6ZO",
+ "buyer": "Kaveriya Traders & Co",
+ "buyer_gstin": "36AEIZW1346Y9ZI",
+ "invoice_no": "GST/26-27/0011",
+ "date": "2026-05-20",
+ "items": [
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 2,
+   "rate": "614.50",
+   "amount": "1229.00"
+  },
+  {
+   "name": "Assam Tea 1 kg",
+   "hsn": "0902",
+   "gst": 5,
+   "qty": 1,
+   "rate": "561.75",
+   "amount": "561.75"
+  },
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 2,
+   "rate": "2831.50",
+   "amount": "5663.00"
+  }
+ ],
+ "taxable": "7453.75",
+ "cgst": "554.44",
+ "sgst": "554.44",
+ "igst": "0",
+ "round_off": "0.37",
+ "total": "8563.00",
+ "planted": null,
+ "layout": 2,
+ "scan": "poor",
+ "synthetic": true
+}

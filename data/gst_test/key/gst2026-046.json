@@ -1,0 +1,52 @@
+{
+ "supplier": "Vindhyan Enterprises",
+ "supplier_gstin": "33TCIZH0463P5ZA",
+ "buyer": "Greenghat Textiles",
+ "buyer_gstin": "33MGVZZ9099Q7ZK",
+ "invoice_no": "26-27/075",
+ "date": "2026-04-06",
+ "items": [
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 8,
+   "rate": "278.75",
+   "amount": "2230.00"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 25,
+   "rate": "223.25",
+   "amount": "5581.25"
+  },
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 25,
+   "rate": "503.50",
+   "amount": "12587.50"
+  },
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 25,
+   "rate": "2128.75",
+   "amount": "53218.75"
+  }
+ ],
+ "taxable": "73617.50",
+ "cgst": "3099.46",
+ "sgst": "3099.46",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "79816.42",
+ "planted": null,
+ "layout": 6,
+ "scan": "poor",
+ "synthetic": true
+}

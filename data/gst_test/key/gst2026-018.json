@@ -1,0 +1,68 @@
+{
+ "supplier": "Starfern Enterprises Private Limited",
+ "supplier_gstin": "33FOMZZ1819Z2ZU",
+ "buyer": "Sandalwick Foods Pvt Ltd",
+ "buyer_gstin": "08HGBZI2768Q5ZZ",
+ "invoice_no": "00087",
+ "date": "2026-08-09",
+ "items": [
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 8,
+   "rate": "1202.75",
+   "amount": "9622.00"
+  },
+  {
+   "name": "USB Keyboard",
+   "hsn": "8471",
+   "gst": 18,
+   "qty": 20,
+   "rate": "406.75",
+   "amount": "8135.00"
+  },
+  {
+   "name": "Corrugated Box 12x10x8",
+   "hsn": "4819",
+   "gst": 18,
+   "qty": 6,
+   "rate": "37.25",
+   "amount": "223.50"
+  },
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 12,
+   "rate": "1631.25",
+   "amount": "19575.00"
+  },
+  {
+   "name": "Packing Tape 48 mm",
+   "hsn": "3919",
+   "gst": 18,
+   "qty": 12,
+   "rate": "35.75",
+   "amount": "429.00"
+  },
+  {
+   "name": "Sunflower Oil 15L Tin",
+   "hsn": "1512",
+   "gst": 5,
+   "qty": 20,
+   "rate": "2077.25",
+   "amount": "41545.00"
+  }
+ ],
+ "taxable": "79529.50",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "7663.60",
+ "round_off": "0.00",
+ "total": "87193.10",
+ "planted": null,
+ "layout": 8,
+ "scan": "poor",
+ "synthetic": true
+}

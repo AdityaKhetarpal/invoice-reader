@@ -1,0 +1,52 @@
+{
+ "supplier": "Bluebanyan Agencies",
+ "supplier_gstin": "24MJCZF2402A3ZF",
+ "buyer": "Jasminor Electricals Private Limited",
+ "buyer_gstin": "33KEVZK9060A3ZL",
+ "invoice_no": "00913",
+ "date": "2026-11-25",
+ "items": [
+  {
+   "name": "Office Chair Mesh Back",
+   "hsn": "9401",
+   "gst": 18,
+   "qty": 1,
+   "rate": "6457.25",
+   "amount": "6457.25"
+  },
+  {
+   "name": "Assam Tea 1 kg",
+   "hsn": "0902",
+   "gst": 5,
+   "qty": 6,
+   "rate": "475.50",
+   "amount": "2853.00"
+  },
+  {
+   "name": "Copper Wire 1.5 sq mm",
+   "hsn": "8544",
+   "gst": 18,
+   "qty": 10,
+   "rate": "1988.25",
+   "amount": "19882.50"
+  },
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 2,
+   "rate": "2981.25",
+   "amount": "5990.00"
+  }
+ ],
+ "taxable": "35155.25",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "5957.06",
+ "round_off": "-0.31",
+ "total": "41112.00",
+ "planted": "item",
+ "layout": 7,
+ "scan": "scan",
+ "synthetic": true
+}

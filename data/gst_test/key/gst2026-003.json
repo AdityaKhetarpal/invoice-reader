@@ -1,0 +1,36 @@
+{
+ "supplier": "Jasminor Supplies",
+ "supplier_gstin": "19ADMZC0841L6ZR",
+ "buyer": "Neelgagan Traders Private Limited",
+ "buyer_gstin": "19PKVZJ7375K2Z4",
+ "invoice_no": "SB00972",
+ "date": "2026-11-25",
+ "items": [
+  {
+   "name": "Cotton Bedsheet Double",
+   "hsn": "6304",
+   "gst": 5,
+   "qty": 5,
+   "rate": "969.75",
+   "amount": "4848.75"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 8,
+   "rate": "409.75",
+   "amount": "3278.00"
+  }
+ ],
+ "taxable": "8126.75",
+ "cgst": "416.24",
+ "sgst": "416.24",
+ "igst": "0",
+ "round_off": "0.00",
+ "total": "8959.23",
+ "planted": null,
+ "layout": 3,
+ "scan": "scan",
+ "synthetic": true
+}

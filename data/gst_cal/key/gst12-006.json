@@ -1,0 +1,36 @@
+{
+ "supplier": "Peacockhill Agencies & Co",
+ "supplier_gstin": "36YEJZG0402R5Z4",
+ "buyer": "Amberleaf Traders LLP",
+ "buyer_gstin": "08GFGZW4859G3Z2",
+ "invoice_no": "00560",
+ "date": "2026-04-12",
+ "items": [
+  {
+   "name": "Basmati Rice 25 kg",
+   "hsn": "1006",
+   "gst": 5,
+   "qty": 5,
+   "rate": "1724.50",
+   "amount": "8622.50"
+  },
+  {
+   "name": "Steel Water Bottle 1L",
+   "hsn": "7323",
+   "gst": 18,
+   "qty": 5,
+   "rate": "487.50",
+   "amount": "2437.50"
+  }
+ ],
+ "taxable": "11060.00",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "869.88",
+ "round_off": "0.00",
+ "total": "11929.88",
+ "planted": null,
+ "layout": 0,
+ "scan": "scan",
+ "synthetic": true
+}

@@ -1,0 +1,44 @@
+{
+ "supplier": "Brightpeak Agencies Private Limited",
+ "supplier_gstin": "24ECSZQ0151V1Z4",
+ "buyer": "Mangrovia Traders",
+ "buyer_gstin": "33LCLZE3364J5ZO",
+ "invoice_no": "GST/26-27/0093",
+ "date": "2026-09-18",
+ "items": [
+  {
+   "name": "Packing Tape 48 mm",
+   "hsn": "3919",
+   "gst": 18,
+   "qty": 6,
+   "rate": "61.50",
+   "amount": "369.00"
+  },
+  {
+   "name": "Extension Board 4 Way",
+   "hsn": "8536",
+   "gst": 18,
+   "qty": 10,
+   "rate": "289.75",
+   "amount": "2897.50"
+  },
+  {
+   "name": "Corrugated Box 12x10x8",
+   "hsn": "4819",
+   "gst": 18,
+   "qty": 8,
+   "rate": "19.50",
+   "amount": "156.00"
+  }
+ ],
+ "taxable": "3422.50",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "616.05",
+ "round_off": "0.45",
+ "total": "4039.00",
+ "planted": null,
+ "layout": 5,
+ "scan": "scan",
+ "synthetic": true
+}

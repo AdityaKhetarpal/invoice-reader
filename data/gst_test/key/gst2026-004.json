@@ -1,0 +1,28 @@
+{
+ "supplier": "Neelgagan Industries Private Limited",
+ "supplier_gstin": "29GZQZE2627V3ZK",
+ "buyer": "Monsoona Electricals",
+ "buyer_gstin": "07RNCZM4995F6ZK",
+ "invoice_no": "GST/26-27/0270",
+ "date": "2026-11-24",
+ "items": [
+  {
+   "name": "Wall Paint White 10L",
+   "hsn": "3209",
+   "gst": 18,
+   "qty": 25,
+   "rate": "2172.00",
+   "amount": "54300.00"
+  }
+ ],
+ "taxable": "54300.00",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "9774.00",
+ "round_off": "0.00",
+ "total": "64074.00",
+ "planted": null,
+ "layout": 4,
+ "scan": "scan",
+ "synthetic": true
+}

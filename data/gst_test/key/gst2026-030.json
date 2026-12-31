@@ -1,0 +1,36 @@
+{
+ "supplier": "Brightpeak Packaging",
+ "supplier_gstin": "08MDWZU5831D5Z0",
+ "buyer": "Suryodha Supplies",
+ "buyer_gstin": "19HUGZI3496O1Z3",
+ "invoice_no": "INV-0040",
+ "date": "2026-11-30",
+ "items": [
+  {
+   "name": "A4 Paper Ream 75 GSM",
+   "hsn": "4802",
+   "gst": 12,
+   "qty": 10,
+   "rate": "193.25",
+   "amount": "1932.50"
+  },
+  {
+   "name": "PVC Pipe 1 inch",
+   "hsn": "3917",
+   "gst": 18,
+   "qty": 25,
+   "rate": "238.00",
+   "amount": "5950.00"
+  }
+ ],
+ "taxable": "7882.50",
+ "cgst": "0",
+ "sgst": "0",
+ "igst": "1302.90",
+ "round_off": "-0.40",
+ "total": "9185.00",
+ "planted": null,
+ "layout": 0,
+ "scan": "poor",
+ "synthetic": true
+}

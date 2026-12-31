@@ -1,0 +1,60 @@
+{
+ "supplier": "Silverneem Electricals Pvt Ltd",
+ "supplier_gstin": "27GHWZQ6882T3ZU",
+ "buyer": "Kaveriya Traders",
+ "buyer_gstin": "27AQUZI5025H3ZZ",
+ "invoice_no": "INV-0011",
+ "date": "2026-11-15",
+ "items": [
+  {
+   "name": "Ceiling Fan 1200 mm",
+   "hsn": "8414",
+   "gst": 18,
+   "qty": 20,
+   "rate": "2569.00",
+   "amount": "51380.00"
+  },
+  {
+   "name": "Copper Wire 1.5 sq mm",
+   "hsn": "8544",
+   "gst": 18,
+   "qty": 8,
+   "rate": "1015.75",
+   "amount": "8126.00"
+  },
+  {
+   "name": "Printer Toner Cartridge",
+   "hsn": "8443",
+   "gst": 18,
+   "qty": 25,
+   "rate": "1857.25",
+   "amount": "46431.25"
+  },
+  {
+   "name": "Assam Tea 1 kg",
+   "hsn": "0902",
+   "gst": 5,
+   "qty": 3,
+   "rate": "416.00",
+   "amount": "1248.00"
+  },
+  {
+   "name": "School Notebook 200 pg",
+   "hsn": "4820",
+   "gst": 12,
+   "qty": 10,
+   "rate": "60.50",
+   "amount": "605.00"
+  }
+ ],
+ "taxable": "107790.25",
+ "cgst": "9601.85",
+ "sgst": "9601.85",
+ "igst": "0",
+ "round_off": "0.05",
+ "total": "126994.00",
+ "planted": null,
+ "layout": 3,
+ "scan": "scan",
+ "synthetic": true
+}
