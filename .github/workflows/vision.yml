@@ -24,8 +24,8 @@ jobs:
       matrix: {shard: "${{ fromJson(needs.plan.outputs.list) }}"}
     env: {M: "Qwen3VL-${{ inputs.model }}-Instruct"}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
       - run: pip install -q pillow pyarrow
       - name: Get the pictures
@@ -35,7 +35,8 @@ jobs:
       - name: Get llama.cpp and the model
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          url=$(gh api repos/ggml-org/llama.cpp/releases/latest --jq '.assets[].browser_download_url' | grep -E 'bin-ubuntu-x64\.(zip|tar\.gz)$' | head -1)
+          url=$(gh api 'repos/ggml-org/llama.cpp/releases?per_page=30' --jq '.[].assets[].browser_download_url' | grep -E 'ubuntu.*x64\.(zip|tar\.gz)$' | grep -vE 'vulkan|sycl|rocm|cuda|openvino|hip' | head -1)
+          test -n "$url" || { gh api 'repos/ggml-org/llama.cpp/releases?per_page=3' --jq '.[]|[.tag_name,(.assets|map(.name)|join(" "))]'; exit 1; }
           echo "$url"; mkdir -p /tmp/llama && cd /tmp/llama && curl -sSL -o a "$url" && (tar xf a || unzip -q a)
           base=https://huggingface.co/Qwen/Qwen3-VL-${{ inputs.model }}-Instruct-GGUF/resolve/main
           curl -sSL --retry 5 -o /tmp/m.gguf $base/$M-Q4_K_M.gguf & curl -sSL --retry 5 -o /tmp/p.gguf $base/mmproj-$M-Q8_0.gguf & wait
@@ -54,7 +55,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
         with: {pattern: "vision-*", path: /tmp/v, merge-multiple: true}
       - run: |

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Reader: reads receipts, checks the sums, asks when unsure</title>
+<meta name="description" content="A tool that turns scanned receipts and invoices into data, checks that the totals add up, and sends the doubtful ones to a person.">
+<meta property="og:title" content="Invoice Reader: reads receipts, checks the sums, asks when unsure">
+<meta property="og:description" content="Turns scanned receipts and invoices into data, checks that the totals add up, and sends the doubtful ones to a person.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>[[style.css]]</style>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the examples</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="#start"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">[[MARK]]</svg>Invoice Reader</a>
+<nav aria-label="Main"><a href="#desk">Try it</a><a href="#results">Results</a><a href="#how">How it works</a><a href="[[REPO]]">GitHub</a></nav>
+</div></header>
+<main>
+<section class="hero" id="start"><div class="wrap">
+<h1>It reads the receipt, does the sums, and asks a person when something is off</h1>
+<p class="lede">[[LEDE]]</p>
+</div></section>
+
+<section id="desk" aria-labelledby="desk-h"><div class="wrap">
+<div class="desk-head"><h2 id="desk-h">Try it on test pages</h2>
+<p>Pick a page. Then change any number and watch the sums react.</p></div>
+<div class="picker" id="picker" role="group" aria-label="Test pages"></div>
+<div class="bench">
+<figure class="paper"><div class="sheet" id="sheet"><img id="shot" alt=""><div id="marks"></div></div><figcaption id="cap"></figcaption></figure>
+<div class="read">
+<div class="verdict" id="verdict" role="status"></div>
+<h3>What it read</h3>
+<div id="fields" class="fields"></div>
+<div id="items"></div>
+<h3>What the sums say</h3>
+<ul id="checks" class="checks"></ul>
+<button type="button" id="reset" hidden>Undo my changes</button>
+</div></div>
+</div></section>
+
+<section id="results"><div class="wrap">
+[[RESULTS]]
+</div></section>
+
+<section id="how"><div class="wrap cols">
+<div><h2>How it works</h2>
+<ol class="steps">
+<li><b>Find the text.</b> A small open vision model, PP-OCR, finds each piece of text in the picture and where it sits.</li>
+<li><b>Decide what each number means.</b> A model trained on [[NTRAIN]] pages looks at the words beside a number, its column and its place on the page, then labels it as an item price, tax, total and so on.</li>
+<li><b>Do the sums.</b> Plain arithmetic, no model: items against the subtotal, subtotal plus tax against the total, cash less change, quantity times rate. On Indian invoices it also checks both GST numbers and the kind of GST charged.</li>
+<li><b>Let it through, or ask.</b> Any failed sum goes to a person. So does a page the reader is not sure about. The bar for “sure” was set on separate pages, never on the test pages.</li>
+</ol></div>
+<div><h2>What to keep in mind</h2>
+<ul class="notes">
+[[NOTES]]
+</ul>
+<p><a class="btn" href="[[REPO]]">Run it on your own scans</a></p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Built by <a href="https://adityakhetarpal.vercel.app/">Aditya Khetarpal</a>.</p>
+<p>The Indonesian receipts shown are from <a href="https://github.com/clovaai/cord">CORD</a> by NAVER Clova, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and made smaller. The GST invoices are synthetic: every company, address and number on them is invented.</p></div></footer>
+<script>const PAGES = [[PAGES]];
+[[app.js]]</script>
+</body>
+</html>
