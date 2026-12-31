@@ -6,8 +6,9 @@ import json
 import re
 from collections import Counter
 from decimal import Decimal
-from difflib import SequenceMatcher
 from pathlib import Path
+
+from rapidfuzz.fuzz import ratio
 
 from .candidates import amount_candidates, row_text
 from .ocr import Page
@@ -22,7 +23,7 @@ def alike(a: str, b: str) -> float:
     a, b = norm(a), norm(b)
     if not a or not b:
         return 0.0
-    return SequenceMatcher(None, a, b, autojunk=False).ratio()
+    return ratio(a, b) / 100
 
 
 def _line_labels(page: Page, target: str, longest: int) -> list[int] | None:
@@ -107,6 +108,8 @@ def cord(root: Path) -> list[dict]:
     docs = []
     for k in sorted((root / "key").glob("*.json")):
         t = json.loads(k.read_text())
+        if not (root / "ocr" / k.name).exists():
+            continue
         page = Page.load(root / "ocr" / k.name)
         W, H = t["meta"]["image_size"]["width"], t["meta"]["image_size"]["height"]
         marks, answers = [], {}

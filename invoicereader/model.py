@@ -10,6 +10,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
+from sklearn.multiclass import OneVsRestClassifier
 from sklearn.pipeline import make_pipeline
 
 from .candidates import (Cand, amount_candidates, date_candidates, gstins, id_candidates, line_feats, row_text)
@@ -51,7 +52,7 @@ def _hgb(seed=0, **kw):
 
 def _text_model():
     return make_pipeline(TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=3, sublinear_tf=True, max_features=20000),
-                         LogisticRegression(alpha=0.25, max_iter=400, class_weight="balanced"))
+                         OneVsRestClassifier(LogisticRegression(solver="liblinear", alpha=0.25, class_weight="balanced")))
 
 
 class TextAndLayout:
@@ -220,7 +221,7 @@ class Reader:
 
 def clean_name(s: str) -> str:
     """Drop a company registration number written after the name."""
-    return re.sub(r"\s*[\(\[]?\s*\d{4,}\s?-?\s?[A-Z0-9]?\s*[\)\]]?\s*$", "", s).strip()
+    return re.sub(r"\s*[\(\[]?\s*\d{4,}\s?-?\s?[A-Z0-9]?\s*[\)\]]?[\s,.\-]*$", "", s).strip(" ,.-")
 
 
 def _item_name(page: Page, c: Cand) -> str:
