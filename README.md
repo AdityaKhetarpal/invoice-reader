@@ -23,6 +23,21 @@ of their characters to match, because the published answers contain typing mista
 [results/results.json](results/results.json) and every page's reading is in
 [results/results_pages.json](results/results_pages.json).
 
+### Against an open vision model
+
+| Fields read correctly | Simple rules | Qwen3-VL-4B | This reader |
+|---|---:|---:|---:|
+| Malaysian receipts | 70.7% | **93.0%** | 88.9% |
+| Indonesian receipts | 65.9% | 79.7% | **87.2%** |
+| Indian GST invoices (synthetic) | 81.9% | 93.0% | **99.5%** |
+
+Qwen3-VL-4B (4-bit, through llama.cpp) saw the picture and got instructions, with no training here. It is the better reader on
+Malaysian receipts, mostly because it finds the total: 147 of 158 against 108. This reader does better on the other two sets,
+partly because it was trained on their formats. Of the vision model's 101 mistakes on Indonesian receipts, 56 are values it
+filled in where the published answer has none, such as a subtotal on a bill without one. It also got 21 of the 100 GST
+numbers wrong. Both receipt sets are public, so it may have seen some of these pages before. It took about 73 seconds a page
+on GitHub's free machines. Its answers are in [results/vision_4B](results/vision_4B).
+
 ## How it works
 
 1. **Find the text.** PP-OCR (a small open vision model, through RapidOCR) finds each piece of text and its position.
@@ -48,6 +63,9 @@ of their characters to match, because the published answers contain typing mista
   2 fully right to 4 ([results/corrections.json](results/corrections.json)). Simple rules beat the trained reader on this layout.
 - **Of the 3 mistakes that got through, one was a misreading** (2018 read as 2020). In the other two the reader matches the
   page and the published answer looks wrong. They are still counted as mistakes.
+
+- **The obvious next step is to use both.** The vision model finds totals this reader misses, and the sums could check
+  either one. That has not been built or tested.
 
 ## Limits
 

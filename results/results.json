@@ -68,7 +68,37 @@
     "of": 158
    }
   },
-  "vision": null,
+  "vision": {
+   "company": {
+    "right": 139,
+    "of": 158,
+    "wrong": 19
+   },
+   "all fields": {
+    "right": 588,
+    "of": 632,
+    "wrong": 44
+   },
+   "address": {
+    "right": 153,
+    "of": 158,
+    "wrong": 5
+   },
+   "date": {
+    "right": 149,
+    "of": 158,
+    "wrong": 9
+   },
+   "total": {
+    "right": 147,
+    "of": 158,
+    "wrong": 11
+   },
+   "whole page": {
+    "right": 126,
+    "of": 158
+   }
+  },
   "routing": {
    "auto": 23,
    "auto_wrong": 2,
@@ -207,7 +237,66 @@
     "of": 100
    }
   },
-  "vision": null,
+  "vision": {
+   "total": {
+    "right": 94,
+    "of": 95,
+    "wrong": 1
+   },
+   "all fields": {
+    "right": 397,
+    "of": 498,
+    "wrong": 20,
+    "missed": 25,
+    "invented": 56
+   },
+   "subtotal": {
+    "right": 64,
+    "of": 97,
+    "wrong": 1,
+    "invented": 32
+   },
+   "tax": {
+    "right": 27,
+    "of": 42,
+    "wrong": 3,
+    "missed": 11,
+    "invented": 1
+   },
+   "discount": {
+    "right": 2,
+    "of": 20,
+    "invented": 18
+   },
+   "cash": {
+    "right": 71,
+    "of": 83,
+    "missed": 12
+   },
+   "items": {
+    "right": 89,
+    "of": 100,
+    "wrong": 8,
+    "missed": 2,
+    "invented": 1
+   },
+   "change": {
+    "right": 42,
+    "of": 47,
+    "wrong": 3,
+    "invented": 2
+   },
+   "service": {
+    "right": 8,
+    "of": 14,
+    "wrong": 4,
+    "invented": 2
+   },
+   "whole page": {
+    "right": 30,
+    "of": 100
+   }
+  },
   "routing": {
    "auto": 61,
    "auto_wrong": 1,
@@ -358,7 +447,75 @@
     "of": 50
    }
   },
-  "vision": null,
+  "vision": {
+   "company": {
+    "right": 50,
+    "of": 50
+   },
+   "all fields": {
+    "right": 535,
+    "of": 575,
+    "wrong": 24,
+    "invented": 16
+   },
+   "supplier_gstin": {
+    "right": 42,
+    "of": 50,
+    "wrong": 8
+   },
+   "buyer": {
+    "right": 50,
+    "of": 50
+   },
+   "buyer_gstin": {
+    "right": 37,
+    "of": 50,
+    "wrong": 13
+   },
+   "invoice_no": {
+    "right": 50,
+    "of": 50
+   },
+   "date": {
+    "right": 50,
+    "of": 50
+   },
+   "items": {
+    "right": 50,
+    "of": 50
+   },
+   "subtotal": {
+    "right": 50,
+    "of": 50
+   },
+   "cgst": {
+    "right": 31,
+    "of": 43,
+    "invented": 12
+   },
+   "sgst": {
+    "right": 31,
+    "of": 35,
+    "invented": 4
+   },
+   "total": {
+    "right": 50,
+    "of": 50
+   },
+   "igst": {
+    "right": 16,
+    "of": 19,
+    "wrong": 3
+   },
+   "rounding": {
+    "right": 28,
+    "of": 28
+   },
+   "whole page": {
+    "right": 24,
+    "of": 50
+   }
+  },
   "routing": {
    "auto": 36,
    "auto_wrong": 0,
