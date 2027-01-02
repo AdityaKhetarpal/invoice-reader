@@ -29,6 +29,8 @@ const SIZES = [[320, 640], [360, 740], [375, 667], [390, 844], [430, 932], [600,
       });
       if (over.length) { console.log(width, "page", i, "runs off the side:", over.join(", ")); bad++; }
     }
+    // the result must come before the photo on a phone
+    if (width <= 860 && !(await p.evaluate(() => document.getElementById("verdict").getBoundingClientRect().top < document.getElementById("sheet").getBoundingClientRect().top))) { console.log(width, "the result sits below the photo"); bad++; }
     // changing the total must change the verdict
     await p.locator("#picker button").nth(0).click();
     await p.fill("#f-total", "1");

@@ -74,8 +74,10 @@ function gstOk(g) {
   return C[(36 - t % 36) % 36] === g[14];
 }
 
-const TICK = '<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Agrees"><circle cx="10" cy="10" r="10" fill="#17694a"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>';
-const CROSS = '<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Does not agree"><circle cx="10" cy="10" r="10" fill="#b3261e"/><path d="M6.5 6.5l7 7m0-7l-7 7" stroke="#fff" stroke-width="2.2"/></svg>';
+const TICK = '<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Agrees"><circle cx="10" cy="10" r="10" style="fill:var(--ok)"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>';
+const CROSS = '<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Does not agree"><circle cx="10" cy="10" r="10" style="fill:var(--pen)"/><path d="M6.5 6.5l7 7m0-7l-7 7" stroke="#fff" stroke-width="2.2"/></svg>';
+/* Small marks for the example buttons; the words next to them say the same thing. */
+const MINI = (ask) => `<svg class="${ask ? "ask" : "ok"}" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ask ? '<path d="M4 4.6a3 3 0 1 1 4.4 2.7C7.3 7.9 7 8.3 7 9.2M7 11.3v1.7"/>' : '<path d="M1.5 7.5l3.6 3.6L12.5 3"/>'}</svg>`;
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
 function judge() {
@@ -98,7 +100,7 @@ function judge() {
     head = ask ? "The sums do not agree" : "The sums agree now";
     say = ask ? failed[0].text : "With your changes, this page can be approved.";
   }
-  v.className = "verdict" + (ask ? " ask" : "");
+  v.className = "verdict" + (!ask ? "" : now.touched ? " bad" : " ask");
   v.replaceChildren(el("b", {textContent: head}), el("p", {textContent: say}));
   $("reset").hidden = !now.touched;
   drawMarks();
@@ -149,7 +151,7 @@ function open(i) {
   judge();
 }
 PAGES.forEach((p, i) => {
-  const b = el("button", {type: "button"}, p.title, el("small", {textContent: p.auto ? "Approved" : "Needs a person"}));
+  const b = el("button", {type: "button"}, p.title, el("small", {innerHTML: MINI(!p.auto) + (p.auto ? "Approved" : "Needs a person")}));
   b.addEventListener("click", () => open(i));
   $("picker").append(b);
 });

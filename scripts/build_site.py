@@ -30,9 +30,14 @@ def result_table(src: str) -> str:
     r = R[src]
     who = [("rules", "Simple rules"), ("vision", "Vision model"), ("reader", "This reader")]
     who = [(k, n) for k, n in who if r.get(k)]
-    rows = "".join(
-        f"<tr><th scope='row'>{FIELD[f]}</th>" + "".join(f"<td{' class=ours' if k == 'reader' else ''}>{pct(r[k][f]['right'], r[k][f]['of']) if f in r[k] else '–'}</td>" for k, _ in who) + "</tr>"
-        for f in ["all fields", *SETS[src]["show"]])
+    rows = ""
+    for f in ["all fields", *SETS[src]["show"]]:
+        share = {k: r[k][f]["right"] / r[k][f]["of"] for k, _ in who if f in r[k] and r[k][f]["of"]}
+        rows += f"<tr><th scope='row'>{FIELD[f]}</th>"
+        for k, _ in who:
+            names = " ".join(n for n, on in (("ours", k == "reader"), ("best", k in share and share[k] == max(share.values()))) if on)
+            rows += f"<td{f' class={chr(39)}{names}{chr(39)}' if names else ''}>{pct(r[k][f]['right'], r[k][f]['of']) if f in r[k] else '–'}</td>"
+        rows += "</tr>"
     return f"<table><thead><tr><th scope='col'>Read correctly</th>{''.join(f'<th scope=col>{n}</th>' for _, n in who)}</tr></thead><tbody>{rows}</tbody></table>"
 
 
