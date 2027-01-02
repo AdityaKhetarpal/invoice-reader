@@ -36,5 +36,5 @@ Figures are tabular, so columns of numbers line up. Smallest size is .9rem.
 - Motion: the slips are dealt once on load, and the sheet fades to its new color. Both stop for reduced motion.
 - Checks before publishing: `scripts/check_layout.cjs` at 11 sizes, axe with 0 violations.
 
-`scripts/check_layout.cjs --og` retakes the link preview picture (`site/og.png`). The design before this one is at the
-git tag `before-makeover`.
+`scripts/check_layout.cjs --og` retakes the link preview picture (`site/og.png`). The design before this one is at
+commit `9b6ca43`.
