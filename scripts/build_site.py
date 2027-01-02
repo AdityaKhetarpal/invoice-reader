@@ -15,7 +15,7 @@ REPO = "https://github.com/AdityaKhetarpal/invoice-reader"
 SETS = json.loads((ROOT / "site/words.json").read_text())
 R = json.loads((ROOT / "results/results.json").read_text())
 PAGES = {p["id"]: p for p in json.loads((ROOT / "results/results_pages.json").read_text())}
-FIELD = {"all fields": "All fields", "company": "Shop or supplier", "address": "Address", "date": "Date", "total": "Total", "subtotal": "Before tax", "tax": "Tax", "items": "Every item price",
+FIELD = {"all fields": "All fields", "company": "Shop or supplier", "address": "Address", "date": "Date", "total": "Total", "subtotal": "Subtotal", "tax": "Tax", "items": "Every item price",
          "cash": "Paid", "change": "Change", "supplier_gstin": "Supplier GST number", "buyer": "Customer", "buyer_gstin": "Customer GST number", "invoice_no": "Invoice number", "service": "Service charge", "discount": "Discount"}
 
 
@@ -41,9 +41,9 @@ def result_block(src: str) -> str:
     n = R[src]["pages"]
     good, bad, ask = r["auto"] - r["auto_wrong"], r["auto_wrong"], n - r["auto"]
     bars = "".join(f"<i class='{c}' style='flex:{v}'></i>" for c, v in (("f-auto", good), ("f-bad", bad), ("f-ask", ask)) if v)
-    legend = (f"<li><i class='f-auto'></i><span><b>{good}</b> went straight through and were fully right</span></li>"
-              f"<li><i class='f-bad'></i><span><b>{bad}</b> went through with a mistake</span></li>"
-              + f"<li><i class='f-ask'></i><span><b>{ask}</b> were sent to a person</span></li>")
+    legend = (f"<li><i class='f-auto'></i><span><b>{good}</b> approved and fully right</span></li>"
+              f"<li><i class='f-bad'></i><span><b>{bad}</b> approved with a mistake</span></li>"
+              + f"<li><i class='f-ask'></i><span><b>{ask}</b> sent to a person</span></li>")
     extra = f"<p class='extra'>{w['extra']}</p>" if w.get("extra") else ""
     return (f"<div class='set'><div><h3>{w['name']}</h3><p>{w['about']}</p>"
             f"<div class='flow' role='img' aria-label='{good} right, {bad} wrong, {ask} sent to a person'>{bars}</div><ul class='legend'>{legend}</ul>{extra}</div>"

@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const LABEL = {company: "Shop or supplier", address: "Address", buyer: "Customer", supplier_gstin: "Supplier GST number", buyer_gstin: "Customer GST number", invoice_no: "Invoice number", date: "Date", subtotal: "Before tax", discount: "Discount", service: "Service charge", tax: "Tax", cgst: "CGST", sgst: "SGST", igst: "IGST", rounding: "Rounding", total: "Total", cash: "Paid", change: "Change"};
+const LABEL = {company: "Shop or supplier", address: "Address", buyer: "Customer", supplier_gstin: "Supplier GST number", buyer_gstin: "Customer GST number", invoice_no: "Invoice number", date: "Date", subtotal: "Subtotal", discount: "Discount", service: "Service charge", tax: "Tax", cgst: "CGST", sgst: "SGST", igst: "IGST", rounding: "Rounding", total: "Total", cash: "Paid", change: "Change"};
 const ORDER = Object.keys(LABEL);
 const MONEY = new Set(["subtotal", "discount", "service", "tax", "cgst", "sgst", "igst", "rounding", "total", "cash", "change"]);
 const WIDE = new Set(["company", "buyer", "address"]);
@@ -86,17 +86,17 @@ function judge() {
     li.append(el("div", {}, el("b", {textContent: c.name}), el("span", {textContent: c.text})));
     return li;
   }));
-  if (!list.length) $("checks").append(el("li", {textContent: "This page prints no sums that can be checked."}));
+  if (!list.length) $("checks").append(el("li", {textContent: "This page has no sums to check."}));
   const v = $("verdict");
   let ask, head, say;
   if (!now.touched) {
     ask = !page.auto;
-    head = ask ? "Sent to a person" : "Goes straight through";
+    head = ask ? "Needs a person" : "Approved";
     say = ask ? page.reasons[0] : page.sums ? "The sums agree and every reading is clear." : "Every reading is clear. This page has no sums to check.";
   } else {
     ask = failed.length > 0;
     head = ask ? "The sums do not agree" : "The sums agree now";
-    say = ask ? failed[0].text : "A person has checked this page, so it can be approved.";
+    say = ask ? failed[0].text : "With your changes, this page can be approved.";
   }
   v.className = "verdict" + (ask ? " ask" : "");
   v.replaceChildren(el("b", {textContent: head}), el("p", {textContent: say}));
@@ -149,7 +149,7 @@ function open(i) {
   judge();
 }
 PAGES.forEach((p, i) => {
-  const b = el("button", {type: "button"}, p.title, el("small", {textContent: p.auto ? "Goes straight through" : "Sent to a person"}));
+  const b = el("button", {type: "button"}, p.title, el("small", {textContent: p.auto ? "Approved" : "Needs a person"}));
   b.addEventListener("click", () => open(i));
   $("picker").append(b);
 });
