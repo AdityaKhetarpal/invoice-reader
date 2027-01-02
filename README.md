@@ -114,4 +114,4 @@ Add `--dev` to mark the validation pages while changing things, and leave the te
 | Indonesian receipts | 1,000 | [CORD v2](https://github.com/clovaai/cord) by NAVER Clova, CC BY 4.0. Five resized pictures are used on the site. |
 | Indian GST invoices | 290 | Synthetic, made by [make_gst_invoices.py](scripts/make_gst_invoices.py). |
 
-The code is under the MIT licence. Fonts on the site are Archivo and Public Sans, both under the SIL Open Font License.
+The code is under the MIT licence. The font on the site is Anek Latin by Ek Type, under the SIL Open Font License.

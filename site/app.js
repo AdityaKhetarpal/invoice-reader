@@ -74,21 +74,24 @@ function gstOk(g) {
   return C[(36 - t % 36) % 36] === g[14];
 }
 
-const TICK = '<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Agrees"><circle cx="10" cy="10" r="10" style="fill:var(--ok)"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>';
-const CROSS = '<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Does not agree"><circle cx="10" cy="10" r="10" style="fill:var(--pen)"/><path d="M6.5 6.5l7 7m0-7l-7 7" stroke="#fff" stroke-width="2.2"/></svg>';
-/* Small marks for the example buttons; the words next to them say the same thing. */
-const MINI = (ask) => `<svg class="${ask ? "ask" : "ok"}" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ask ? '<path d="M4 4.6a3 3 0 1 1 4.4 2.7C7.3 7.9 7 8.3 7 9.2M7 11.3v1.7"/>' : '<path d="M1.5 7.5l3.6 3.6L12.5 3"/>'}</svg>`;
+const MARK = (ok) => ok
+  ? '<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Agrees"><circle cx="10" cy="10" r="10" style="fill:var(--blue)"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>'
+  : '<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Does not agree"><circle cx="10" cy="10" r="10" style="fill:var(--red)"/><path d="M6.5 6.5l7 7m0-7l-7 7" stroke="#fff" stroke-width="2.2"/></svg>';
+/* Each check is written on the bill next to the lines it is about. */
+const PLACE = {"GST numbers are valid": "gst", "Quantity times rate": "items", "Items add up": "sub", "Right kind of GST": "tax", "Subtotal and tax make the total": "total", "Paid less change is the total": "paid"};
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
 function judge() {
   const list = checks(), failed = list.filter((c) => c.state === "fail");
-  $("checks").replaceChildren(...list.map((c) => {
+  document.querySelectorAll(".note").forEach((n) => n.replaceChildren());
+  for (const c of list) {
     const li = el("li", {className: c.state});
-    li.innerHTML = c.state === "pass" ? TICK : CROSS;
-    li.append(el("div", {}, el("b", {textContent: c.name}), el("span", {textContent: c.text})));
-    return li;
-  }));
-  if (!list.length) $("checks").append(el("li", {textContent: "This page has no sums to check."}));
+    li.innerHTML = MARK(c.state === "pass");
+    li.append(el("span", {textContent: c.text}));
+    const spot = document.querySelector(`.note[data-for=${PLACE[c.name]}]`) || document.querySelector(".note[data-for=total]");
+    spot.append(li);
+  }
+  if (!list.length) document.querySelector(".note[data-for=total]").append(el("li", {textContent: "This page has no sums to check."}));
   const v = $("verdict");
   let ask, head, say;
   if (!now.touched) {
@@ -97,10 +100,10 @@ function judge() {
     say = ask ? page.reasons[0] : page.sums ? "The sums agree and every reading is clear." : "Every reading is clear. This page has no sums to check.";
   } else {
     ask = failed.length > 0;
-    head = ask ? "The sums do not agree" : "The sums agree now";
+    head = ask ? "The sums do not agree" : "The sums agree";
     say = ask ? failed[0].text : "With your changes, this page can be approved.";
   }
-  v.className = "verdict" + (!ask ? "" : now.touched ? " bad" : " ask");
+  $("bench").dataset.copy = !ask ? "white" : now.touched ? "pink" : "canary";
   v.replaceChildren(el("b", {textContent: head}), el("p", {textContent: say}));
   $("reset").hidden = !now.touched;
   drawMarks();
@@ -117,9 +120,8 @@ function drawMarks() {
   Object.keys(page.fields).forEach((k) => put(k, page.boxes[k]));
   page.items.forEach((it, i) => put("item" + i, it.box));
 }
-function field(id, label, value, key, onset) {
+function field(id, value, onset) {
   const input = el("input", {id, value, autocomplete: "off", spellcheck: false});
-  if (label === null) input.setAttribute("aria-label", key);
   input.addEventListener("focus", () => { focused = id.replace("f-", ""); drawMarks(); });
   input.addEventListener("blur", () => { focused = null; drawMarks(); });
   input.addEventListener("input", () => { onset(input.value); now.touched = true; input.classList.toggle("edited", input.value !== value); judge(); });
@@ -134,25 +136,35 @@ function open(i) {
   const img = $("shot");
   img.width = page.w; img.height = page.h; img.src = page.img; img.alt = `${page.title}. The values read from it are listed next to it.`;
   $("cap").textContent = page.caption;
-  $("fields").replaceChildren(...ORDER.filter((k) => k in page.fields).map((k) => {
-    const box = el("div", {className: WIDE.has(k) ? "wide" : ""});
-    const inp = field("f-" + k, "", fields[k], k, (v) => { now.fields[k] = v; });
+  const note = (spot) => { const n = el("ul", {className: "note"}); n.dataset.for = spot; return n; };
+  const has = (k) => k in page.fields;
+  const entry = (k) => {
+    const inp = field("f-" + k, fields[k], (v) => { now.fields[k] = v; });
     if (MONEY.has(k)) inp.inputMode = "decimal";
-    box.append(el("label", {htmlFor: "f-" + k, textContent: LABEL[k]}), inp);
-    return box;
-  }));
-  $("items").replaceChildren(...(page.items.length ? [el("h3", {textContent: "Items"})] : []), ...page.items.map((it, j) => {
-    const inp = field("f-item" + j, null, now.items[j].amount, `Amount for ${it.name || "item " + (j + 1)}`, (v) => { now.items[j].amount = v; });
+    return [el("label", {htmlFor: "f-" + k, textContent: LABEL[k]}), inp];
+  };
+  const line = (k) => el("div", {className: "line" + (k === "total" ? " total" : "")}, ...entry(k));
+  $("fields").replaceChildren(...ORDER.filter((k) => has(k) && !MONEY.has(k)).map((k) => el("div", {className: WIDE.has(k) ? "wide" : ""}, ...entry(k))));
+  $("items").replaceChildren(...page.items.map((it, j) => {
+    const id = "f-item" + j, inp = field(id, now.items[j].amount, (v) => { now.items[j].amount = v; });
     inp.inputMode = "decimal";
-    const name = el("span", {textContent: it.name || "Item " + (j + 1)});
+    const name = el("label", {htmlFor: id, textContent: it.name || "Item " + (j + 1)});
     if (it.qty && it.rate) name.append(el("small", {textContent: `${+it.qty} at ${show(num(it.rate))}`}));
     return el("div", {className: "line"}, name, inp);
-  }));
+  }), note("items"));
+  const sums = [];
+  const put = (keys, spot) => { const k = keys.filter(has); sums.push(...k.map(line)); if (k.length) sums.push(note(spot)); };
+  put(["subtotal"], "sub");
+  put(["discount", "service", "tax", "cgst", "sgst", "igst", "rounding"], "tax");
+  put(["total"], "total");
+  put(["cash", "change"], "paid");
+  $("sums").replaceChildren(...sums);
+  $("gst").replaceChildren(note("gst"));
   judge();
 }
 PAGES.forEach((p, i) => {
-  const b = el("button", {type: "button"}, p.title, el("small", {innerHTML: MINI(!p.auto) + (p.auto ? "Approved" : "Needs a person")}));
-  b.addEventListener("click", () => open(i));
+  const b = el("button", {type: "button", className: p.auto ? "" : "ask"}, el("img", {src: p.thumb, alt: "", width: 104, height: 144}), el("span", {}, p.title, el("small", {textContent: p.auto ? "Approved" : "Needs a person"})));
+  b.addEventListener("click", () => { open(i); b.scrollIntoView({block: "nearest", inline: "nearest"}); });
   $("picker").append(b);
 });
 $("reset").addEventListener("click", () => open(PAGES.indexOf(page)));

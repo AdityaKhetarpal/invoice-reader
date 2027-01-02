@@ -1,9 +1,8 @@
 {
- "mark": "<rect width=\"32\" height=\"32\" rx=\"7\" fill=\"#14302a\"/><path d=\"M8 5h16v22l-2.7-2-2.6 2-2.7-2-2.6 2-2.7-2L8 27z\" fill=\"#fff\"/><path d=\"M11 10.5h10M11 14.5h6\" stroke=\"#8fb5a3\" stroke-width=\"2\"/><path d=\"M12 19.5l2.6 2.6 5.6-6\" fill=\"none\" stroke=\"#b3261e\" stroke-width=\"2.4\"/>",
- "lede": "It turns scanned receipts and invoices into data. On 308 test pages it approved <b>120 without a human check</b>, and 3 of those had a mistake. It sent the other 188 to a person, including all ten invoices where I planted a wrong amount.",
+ "mark": "<rect width=\"32\" height=\"32\" rx=\"6\" fill=\"#16286b\"/><path d=\"M12 5h14v20H12z\" fill=\"#ffe17d\"/><path d=\"M6 8h14v19l-2.3-1.8L15.3 27 13 25.2 10.7 27l-2.4-1.8L6 27z\" fill=\"#fff\"/><path d=\"M9 16.5l3 3 5-6\" fill=\"none\" stroke=\"#2442b4\" stroke-width=\"2.6\"/>",
+ "lede": "It turns scanned receipts and invoices into data. A page it can trust is approved. Anything doubtful goes to a person, and that caught all ten invoices where I planted a wrong amount.",
  "results_head": "Results",
  "results_sub": "Every page was marked against a published answer, or against the known values for the synthetic invoices. A page is “fully right” only if every field is right. Bold marks the best score in each row.",
- "results_note": "<b>Simple rules</b> are a hand-written reader with no training, such as “take the last number on the row that says total”.</p>\n<p class='sub'><b>The vision model</b> is Qwen3-VL-4B, an open model that got the picture and instructions, with no training here. It reads Malaysian receipts better, because this reader is weak on totals. This reader does better on the other two sets, partly because it was trained on their formats. The receipts are public, so the vision model may have seen some of them before.</p>\n<p class='sub'><b>Marking:</b> amounts, dates and numbers must match exactly. Names and addresses need 90% of their characters to match, because the answers contain typing mistakes.",
  "ntrain": "1,304",
  "sroie": {
   "name": "Malaysian receipts",
@@ -137,5 +136,82 @@
     "change"
    ]
   }
+ ],
+ "results_reads": [
+  [
+   "Simple rules",
+   "A hand-written reader with no training, such as “take the last number on the row that says total”."
+  ],
+  [
+   "The vision model",
+   "Qwen3-VL-4B, an open model that got the picture and instructions, with no training here. It reads Malaysian receipts better, because this reader is weak on totals. This reader does better on the other two sets, partly because it was trained on their formats. The receipts are public, so the vision model may have seen some of them before."
+  ],
+  [
+   "Marking",
+   "Amounts, dates and numbers must match exactly. Names and addresses need 90% of their characters to match, because the answers contain typing mistakes."
+  ]
+ ],
+ "story": "gst2026-035",
+ "story_text": [
+  [
+   0.5575,
+   0.5939,
+   0.6369,
+   0.6196
+  ],
+  [
+   0.8323,
+   0.5996,
+   0.9226,
+   0.6225
+  ],
+  [
+   0.5575,
+   0.6254,
+   0.6181,
+   0.6482
+  ],
+  [
+   0.8393,
+   0.6273,
+   0.9216,
+   0.654
+  ],
+  [
+   0.5575,
+   0.6549,
+   0.6171,
+   0.6787
+  ],
+  [
+   0.8393,
+   0.6587,
+   0.9216,
+   0.6845
+  ],
+  [
+   0.5556,
+   0.6845,
+   0.6518,
+   0.7102
+  ],
+  [
+   0.876,
+   0.6902,
+   0.9226,
+   0.715
+  ],
+  [
+   0.5556,
+   0.7159,
+   0.6488,
+   0.7407
+  ],
+  [
+   0.7917,
+   0.7188,
+   0.9206,
+   0.7464
+  ]
  ]
 }

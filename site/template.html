@@ -5,59 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invoice Reader: scanned bills to checked data</title>
 <meta name="description" content="Turns scanned receipts and invoices into data, checks that the sums add up, and sends the doubtful ones to a person.">
+<meta name="theme-color" content="#16286b">
 <meta property="og:title" content="Invoice Reader: scanned bills to checked data">
 <meta property="og:description" content="Turns scanned receipts and invoices into data, checks that the sums add up, and sends the doubtful ones to a person.">
+<meta property="og:image" content="https://invoice-reader-ak.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>[[style.css]]</style>
 </head>
 <body>
 <a class="skip" href="#desk">Skip to the examples</a>
-<header class="top"><div class="wrap">
-<a class="brand" href="#start"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">[[MARK]]</svg>Invoice Reader</a>
+<header class="top desk"><div class="wrap">
+<a class="brand" href="#start"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">[[MARK]]</svg>Invoice Reader</a>
 <nav aria-label="Main"><a href="#desk">Try it</a><a href="#results">Results</a><a href="#how">How it works</a><a href="[[REPO]]">GitHub</a></nav>
 </div></header>
 <main>
+<div class="desk">
 <section class="hero" id="start"><div class="wrap">
-<h1>Reads the bill, checks the sums, and asks a person when something is off</h1>
-<p class="lede">[[LEDE]]</p>
+<div><h1>Reads the bill, checks the sums, and asks a person when something is off</h1>
+<p class="lede">[[LEDE]]</p></div>
+<div>[[ALLPAGES]]</div>
 </div></section>
 
-<section id="desk" aria-labelledby="desk-h"><div class="wrap">
-<div class="desk-head"><h2 id="desk-h">Try it on eight test pages</h2>
+<section class="try" id="desk" aria-labelledby="desk-h"><div class="wrap">
+<div class="try-head"><h2 id="desk-h">Try it on eight test pages</h2>
 <p>Pick a receipt or invoice. Change any number and the sums are checked again.</p></div>
 <noscript><p>The examples need JavaScript. The results below work without it.</p></noscript>
 <div class="picker" id="picker" role="group" aria-label="Test pages"></div>
-<div class="bench">
-<div class="verdict" id="verdict" role="status"></div>
+<div class="bench" id="bench">
+<div class="slip"><div id="verdict" role="status"></div><button type="button" id="reset" hidden>Undo my changes</button></div>
 <figure class="paper"><div class="sheet" id="sheet"><img id="shot" alt=""><div id="marks"></div></div><figcaption id="cap"></figcaption></figure>
-<div class="read">
-<h3>What it read</h3>
-<div id="fields" class="fields"></div>
+<div class="bill" role="group" aria-label="What it read">
+<div id="fields" class="head"></div>
+<div id="gst"></div>
 <div id="items"></div>
-<h3>Do the sums agree?</h3>
-<ul id="checks" class="checks"></ul>
-<button type="button" id="reset" hidden>Undo my changes</button>
+<div id="sums" class="sums"></div>
 </div></div>
 </div></section>
+</div>
 
 <section id="results"><div class="wrap">
 [[RESULTS]]
 </div></section>
 
-<section id="how"><div class="wrap cols">
-<div><h2>How it works</h2>
+<section id="how"><div class="wrap">
+<h2>How it works</h2>
+<p class="sub">One invoice from the test, with a total I changed on purpose.</p>
 <ol class="steps">
-<li><b>Find the text.</b> PP-OCR, a small open model, finds each piece of text on the page and where it sits.</li>
-<li><b>Decide what each number means.</b> A model trained on [[NTRAIN]] pages looks at the words beside a number, its column and its place on the page. It then labels the number as an item price, tax, total and so on.</li>
-<li><b>Check the sums.</b> This step is plain arithmetic. The items should make the subtotal, and the subtotal plus tax should make the total. Indian invoices also get both GST numbers and the kind of GST checked.</li>
-<li><b>Approve it, or ask.</b> A page goes to a person if any sum fails or the reader is not sure. How sure it must be was set on separate pages, never on the test pages.</li>
-</ol></div>
-<div><h2>Limits</h2>
-<ul class="notes">
+<li><div><h3>Find the text</h3><p>PP-OCR, a small open model, finds each piece of text on the page and where it sits.</p></div>[[STEP1]]</li>
+<li><div><h3>Decide what each number means</h3><p>A model trained on [[NTRAIN]] pages looks at the words beside a number, its column and its place on the page. It then labels the number as an item price, tax, total and so on.</p></div>[[STEP2]]</li>
+<li><div><h3>Check the sums</h3><p>This step is plain arithmetic. The items should make the subtotal, and the subtotal plus tax should make the total. Indian invoices also get both GST numbers and the kind of GST checked.</p></div>[[STEP3]]</li>
+<li><div><h3>Approve it, or ask</h3><p>A page goes to a person if any sum fails or the reader is not sure. How sure it must be was set on separate pages, never on the test pages.</p></div>[[STEP4]]</li>
+</ol>
+</div></section>
+
+<section id="limits"><div class="wrap">
+<h2>What it can’t do yet</h2>
+<div><ul class="notes">
 [[NOTES]]
 </ul>
-<p><a class="btn" href="[[REPO]]">Get the code on GitHub</a></p></div>
+<a class="btn" href="[[REPO]]">Get the code on GitHub</a></div>
 </div></section>
 </main>
 <footer><div class="wrap"><p>Built by <a href="https://adityakhetarpal.vercel.app/">Aditya Khetarpal</a>.</p>
